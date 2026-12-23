@@ -789,7 +789,7 @@ function makeBalaiDesa() {
     new THREE.BoxGeometry(4.6, 1.15, 0.16),
     new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(kCanvas) })
   );
-  kSign.position.set(0, 2.95, 3.45);
+  kSign.position.set(0, 2.55, 3.55);
   kopdes.add(kSign);
   // Flagpole with Merah Putih (Indonesian flag) on the left
   const pole = toonMesh(new THREE.CylinderGeometry(0.05, 0.07, 4.4, 8), '#e2e8f0', false);
