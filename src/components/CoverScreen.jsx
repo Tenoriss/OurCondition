@@ -1,6 +1,20 @@
-import React from 'react';
+import React, { useMemo } from 'react';
+
+const TOTAL_ENDINGS = 4;
 
 export default function CoverScreen({ onStart }) {
+  const unlockedCount = useMemo(() => {
+    try {
+      const raw = localStorage.getItem('ls_unlocked_endings');
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.length : 0;
+    } catch {
+      return 0;
+    }
+  }, []);
+
+  const remaining = Math.max(0, TOTAL_ENDINGS - unlockedCount);
+
   return (
     <section>
       <div className="comic-panel">
@@ -37,9 +51,29 @@ export default function CoverScreen({ onStart }) {
             dan kepercayaan <em>Warga</em>.
           </p>
           <span className="cover-note">Tokoh dan lembaga fiktif. Situasinya terinspirasi pemberitaan nyata.</span>
+          {unlockedCount > 0 && (
+            <div
+              style={{
+                marginTop: '10px',
+                display: 'inline-block',
+                padding: '6px 12px',
+                background: remaining > 0 ? '#fef08a' : '#dcfce7',
+                color: '#11131a',
+                border: '2px solid #11131a',
+                borderRadius: '6px',
+                boxShadow: '3px 3px 0 #11131a',
+                fontWeight: 800,
+                fontSize: '0.86rem'
+              }}
+            >
+              {remaining > 0
+                ? `🎯 Progres: ${unlockedCount} / ${TOTAL_ENDINGS} Ending Terpecahkan — Pecahkan ${remaining} sisa ending lagi!`
+                : `🏆 Semua ${TOTAL_ENDINGS} / ${TOTAL_ENDINGS} Ending Terpecahkan!`}
+            </div>
+          )}
         </div>
         <button className="cta-btn" type="button" onClick={onStart}>
-          Mulai bertugas
+          {unlockedCount > 0 && remaining > 0 ? 'Pecahkan sisa ending' : 'Mulai bertugas'}
         </button>
       </div>
     </section>
