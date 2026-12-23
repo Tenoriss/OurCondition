@@ -3,7 +3,7 @@ import HiddenNotesModal from './HiddenNotesModal.jsx';
 
 const TOTAL_ENDINGS = 4;
 
-export default function CoverScreen({ onStart, onOpenEndings }) {
+export default function CoverScreen({ onStart, onContinue, savedProgress, onOpenEndings }) {
   const [showNotes, setShowNotes] = useState(false);
   const unlockedCount = useMemo(() => {
     try {
@@ -75,6 +75,26 @@ export default function CoverScreen({ onStart, onOpenEndings }) {
           )}
         </div>
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+          {savedProgress && (savedProgress.idx > 0 || (savedProgress.history?.length ?? 0) > 0) && (
+            <button
+              type="button"
+              onClick={onContinue}
+              style={{
+                fontFamily: 'Bangers, sans-serif',
+                fontSize: '1.15rem',
+                letterSpacing: '0.05em',
+                padding: '12px 20px',
+                background: '#2563eb',
+                color: '#fff',
+                border: '3px solid #11131a',
+                borderRadius: '8px',
+                boxShadow: '4px 4px 0 #11131a',
+                cursor: 'pointer'
+              }}
+            >
+              ▶ Lanjutkan (Adegan {savedProgress.idx + 1} / 8)
+            </button>
+          )}
           <button className="cta-btn" type="button" onClick={onStart}>
             {unlockedCount > 0 && remaining > 0 ? 'Pecahkan sisa ending' : 'Mulai bertugas'}
           </button>

@@ -10,6 +10,21 @@ import PrologueOverlay from './components/dialogue/PrologueOverlay.jsx';
 import SceneIntroOverlay from './components/dialogue/SceneIntroOverlay.jsx';
 
 const clamp = (v) => Math.max(0, Math.min(100, v));
+const PROGRESS_KEY = 'ls_saved_progress';
+
+function loadSavedProgress() {
+  try {
+    const raw = localStorage.getItem(PROGRESS_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw);
+    if (p && typeof p.idx === 'number' && p.idx >= 0 && p.idx < DIALOGUE_CONVERSATIONS.length) {
+      return p;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return null;
+}
 
 export default function App() {
   const [screen, setScreen] = useState('start');
@@ -18,6 +33,7 @@ export default function App() {
   const [lapangan, setLapangan] = useState(60);
   const [warga, setWarga] = useState(60);
   const [history, setHistory] = useState([]);
+  const [savedProgress, setSavedProgress] = useState(() => loadSavedProgress());
   const [nearNpc, setNearNpc] = useState(false);
   const [consequenceKey, setConsequenceKey] = useState(null);
   const [sfxText, setSfxText] = useState(null);
@@ -132,14 +148,50 @@ export default function App() {
         setIdx((i) => i + 1);
         setShowSceneIntro(true);
       } else {
+        try { localStorage.removeItem(PROGRESS_KEY); } catch {}
+        setSavedProgress(null);
         setScreen('end');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
   });
 
+  // Auto-save progress whenever player is inside the game
+  useEffect(() => {
+    if (screen !== 'game') return;
+    if (idx === 0 && history.length === 0) return;
+    const data = { idx, laporan, lapangan, warga, history };
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(data));
+      setSavedProgress(data);
+    } catch {
+      // ignore storage errors
+    }
+  }, [screen, idx, laporan, lapangan, warga, history]);
+
+  const continueGame = () => {
+    const p = savedProgress || loadSavedProgress();
+    if (!p) return startGame();
+    playTone(520, 0.12);
+    setIdx(p.idx);
+    setLaporan(p.laporan ?? 0);
+    setLapangan(p.lapangan ?? 60);
+    setWarga(p.warga ?? 60);
+    setHistory(Array.isArray(p.history) ? p.history : []);
+    setNearNpc(false);
+    setConsequenceKey(null);
+    setSfxText(null);
+    dlg.closeDialogue();
+    setShowPrologue(false);
+    setShowSceneIntro(true);
+    setScreen('game');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const startGame = () => {
     playTone(520, 0.12);
+    try { localStorage.removeItem(PROGRESS_KEY); } catch {}
+    setSavedProgress(null);
     setIdx(0);
     setLaporan(0);
     setLapangan(60);
@@ -226,6 +278,8 @@ export default function App() {
         {screen === 'start' && (
           <CoverScreen
             onStart={startGame}
+            savedProgress={savedProgress}
+            onContinue={continueGame}
             onOpenEndings={() => {
               setScreen('end');
               window.scrollTo({ top: 0, behavior: 'smooth' });
