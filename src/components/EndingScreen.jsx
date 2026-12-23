@@ -283,6 +283,68 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
             MAIN LAGI
           </button>
         </div>
+
+        <div
+          style={{
+            marginTop: '28px',
+            padding: '22px',
+            border: '3px solid #11131a',
+            borderRadius: '10px',
+            background: '#0f172a',
+            color: '#e2e8f0',
+            lineHeight: 1.65,
+            fontSize: '0.92rem'
+          }}
+        >
+          <h3 style={{ margin: '0 0 10px 0', fontFamily: 'Bangers, sans-serif', fontSize: '1.6rem', letterSpacing: '0.05em', color: '#facc15' }}>
+            LAPORAN SELESAI. CERITA BELUM TENTU.
+          </h3>
+          <p style={{ margin: '0 0 10px 0' }}>
+            <strong>Terima kasih sudah memainkan TENGGAT: 80.000 – Versi 1!</strong>
+          </p>
+          <p style={{ margin: '0 0 10px 0' }}>
+            Kamu telah menyelesaikan perjalanan dalam dunia yang penuh target, tenggat, laporan, dan berbagai keputusan yang terkadang lebih rumit daripada kelihatannya.
+          </p>
+          <p style={{ margin: '0 0 16px 0' }}>
+            Kami mengucapkan terima kasih telah meluangkan waktu untuk menjelajahi game ini sampai akhir.
+          </p>
+
+          <h4 style={{ margin: '14px 0 8px 0', color: '#facc15', letterSpacing: '0.04em' }}>CATATAN PENGEMBANG</h4>
+          <p style={{ margin: '0 0 8px 0' }}>
+            Game ini merupakan karya fiksi yang dibuat untuk tujuan hiburan, kreativitas, dan penyampaian satire sosial.
+          </p>
+          <p style={{ margin: '0 0 8px 0' }}>
+            Seluruh karakter, tokoh, nama, tempat, lembaga, dialog, kejadian, serta situasi yang ditampilkan merupakan bagian dari cerita fiktif dan tidak dimaksudkan untuk menggambarkan atau menuduh pihak tertentu secara langsung.
+          </p>
+          <p style={{ margin: '0 0 8px 0' }}>
+            Apabila terdapat kemiripan dengan individu, lembaga, atau kejadian nyata, hal tersebut tidak dimaksudkan sebagai representasi faktual.
+          </p>
+          <p style={{ margin: '0 0 8px 0' }}>
+            Game ini masih merupakan <strong>Versi 1 (First Edition)</strong> dan masih memiliki banyak ruang untuk pengembangan.
+          </p>
+          <p style={{ margin: '0 0 8px 0' }}>
+            Kami menyadari mungkin masih terdapat kekurangan, kesalahan teknis, dialog yang kurang tepat, visual yang belum sempurna, atau pengalaman bermain yang belum sesuai harapan.
+          </p>
+          <p style={{ margin: '0 0 16px 0' }}>
+            Untuk itu, kami memohon maaf dan berterima kasih atas pengertianmu.
+          </p>
+
+          <h4 style={{ margin: '14px 0 8px 0', color: '#facc15', letterSpacing: '0.04em' }}>BANTU KAMI BERKEMBANG</h4>
+          <p style={{ margin: '0 0 8px 0' }}>
+            Punya kritik, saran, ide cerita, atau menemukan bug selama bermain?
+          </p>
+          <p style={{ margin: '0 0 8px 0' }}>
+            Kami sangat terbuka terhadap masukanmu.
+          </p>
+          <p style={{ margin: '0 0 14px 0' }}>
+            Setiap feedback akan menjadi bahan evaluasi untuk menghadirkan pengalaman bermain yang lebih baik pada versi berikutnya.
+          </p>
+
+          <p style={{ margin: '10px 0 4px 0', fontWeight: 800, color: '#facc15' }}>VERSI 2 SEDANG DIPERSIAPKAN.</p>
+          <p style={{ margin: '0 0 10px 0', fontStyle: 'italic' }}>Dan sepertinya... target berikutnya belum selesai dibuat.</p>
+          <p style={{ margin: '0 0 4px 0', fontWeight: 700 }}>Terima kasih sudah bermain.</p>
+          <p style={{ margin: 0 }}>Sampai bertemu di tenggat berikutnya!</p>
+        </div>
       </div>
     </section>
   );
