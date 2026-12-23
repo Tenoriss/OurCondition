@@ -1442,9 +1442,11 @@ export default function OpenWorldCanvas({
       const ministry = makeMinistryBuilding();
       ministry.position.set(0, 0, -7.8);
       w.backdropGroup.add(ministry);
-      w.npcGroup.visible = sceneIdx === 2; // Scene 1: Pak Ilham inside; Scene 3: Pak Ilham greets outside
-      w.targetPos.set(0, 0, sceneIdx === 0 ? -3.5 : -2.4);
-      w.ring.position.set(0, 0.06, sceneIdx === 0 ? -3.5 : -2.4);
+      w.npcGroup.visible = sceneIdx === 2; // Scene 1: Pak Ilham inside; Scene 3: Pak Ilham greets beside car
+      const tx = sceneIdx === 0 ? 0 : 3.1;
+      const tz = sceneIdx === 0 ? -3.5 : -0.6;
+      w.targetPos.set(tx, 0, tz);
+      w.ring.position.set(tx, 0.06, tz);
     } else if (sceneIdx === 1) {
       const balai = makeBalaiDesa();
       balai.position.set(0, 0, -6.2);
