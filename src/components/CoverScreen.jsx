@@ -74,14 +74,21 @@ export default function CoverScreen({
           </p>
           <span className="cover-note">
             Tokoh dan lembaga fiktif. Situasinya terinspirasi pemberitaan nyata. ·{' '}
-            <a
-              href="/privacy.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: 'inherit', textDecoration: 'underline' }}
+            <button
+              type="button"
+              onClick={() => setShowPrivacy(true)}
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                color: 'inherit',
+                font: 'inherit',
+                textDecoration: 'underline',
+                cursor: 'pointer'
+              }}
             >
               Kebijakan Privasi
-            </a>
+            </button>
           </span>
           <SaveControlPanel onImported={onSaveImported} />
           {unlockedCount > 0 && (
@@ -172,6 +179,76 @@ export default function CoverScreen({
         </div>
       </div>
       {showNotes && <HiddenNotesModal onClose={() => setShowNotes(false)} />}
+
+      {showPrivacy && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Kebijakan Privasi"
+          onClick={(e) => e.target === e.currentTarget && setShowPrivacy(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 9999,
+            background: 'rgba(9, 13, 22, 0.82)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px'
+          }}
+        >
+          <div
+            style={{
+              width: 'min(580px, 100%)',
+              maxHeight: '85vh',
+              overflowY: 'auto',
+              background: '#fef9e7',
+              color: '#11131a',
+              border: '4px solid #11131a',
+              borderRadius: '12px',
+              boxShadow: '10px 10px 0 #11131a',
+              padding: '24px'
+            }}
+          >
+            <h2 style={{ margin: '0 0 8px 0', fontFamily: 'Bangers, sans-serif', fontSize: '1.9rem', letterSpacing: '0.04em' }}>
+              Kebijakan Privasi — LAPORAN SELESAI*
+            </h2>
+            <p style={{ margin: '0 0 12px 0', fontSize: '0.82rem', opacity: 0.75 }}>
+              Terakhir diperbarui: 24 Desember 2026
+            </p>
+            <p style={{ margin: '0 0 10px 0', fontSize: '0.92rem', lineHeight: 1.55 }}>
+              Gim ini berjalan <strong>sepenuhnya secara lokal di browser Anda</strong> (<em>local-first</em>), tanpa akun wajib, tanpa login Google, dan tanpa database eksternal.
+            </p>
+            <p style={{ margin: '0 0 10px 0', fontSize: '0.92rem', lineHeight: 1.55 }}>
+              <strong>1. Data Lokal:</strong> Progres adegan, skor meter, riwayat pilihan, dan daftar ending hanya disimpan di <code>localStorage</code> perangkat Anda.
+            </p>
+            <p style={{ margin: '0 0 10px 0', fontSize: '0.92rem', lineHeight: 1.55 }}>
+              <strong>2. Ekspor & Impor Save:</strong> Anda dapat menyimpan atau memulihkan progres lewat file JSON kapan saja. Seluruh validasi berlangsung di browser Anda.
+            </p>
+            <p style={{ margin: '0 0 18px 0', fontSize: '0.92rem', lineHeight: 1.55 }}>
+              <strong>3. Penghapusan & Kontak:</strong> Hapus data situs di pengaturan browser untuk menghapus semua save. Kontak: <a href="mailto:fstanlye@gmail.com">fstanlye@gmail.com</a>.
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowPrivacy(false)}
+              style={{
+                fontFamily: 'Bangers, sans-serif',
+                fontSize: '1.1rem',
+                letterSpacing: '0.05em',
+                padding: '8px 18px',
+                background: '#facc15',
+                color: '#11131a',
+                border: '2.5px solid #11131a',
+                borderRadius: '8px',
+                boxShadow: '3px 3px 0 #11131a',
+                cursor: 'pointer'
+              }}
+            >
+              TUTUP
+            </button>
+          </div>
+        </div>
+      )}
 
       {showTrailerPrompt && !showTrailerVideo && (
         <div
