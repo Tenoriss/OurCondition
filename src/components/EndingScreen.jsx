@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { FACTS } from '../data/scenes.js';
+import HiddenNotesModal from './HiddenNotesModal.jsx';
 
 const ALL_ENDINGS = [
   {
@@ -88,6 +89,7 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
     return prev.includes(id) ? prev : [...prev, id];
   });
   const [showCredits, setShowCredits] = useState(false);
+  const [showNotes, setShowNotes] = useState(false);
 
   useEffect(() => {
     const prev = loadUnlocked();
@@ -374,6 +376,24 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
             >
               LIHAT CREDITS
             </button>
+            {solvedList.length >= ALL_ENDINGS.length && (
+              <button
+                onClick={() => setShowNotes(true)}
+                style={{
+                  fontFamily: 'Bangers, sans-serif',
+                  fontSize: '1rem',
+                  letterSpacing: '0.05em',
+                  padding: '6px 16px',
+                  background: '#dc2626',
+                  color: '#fef08a',
+                  border: '2px solid #fef08a',
+                  borderRadius: '6px',
+                  cursor: 'pointer'
+                }}
+              >
+                🗂️ BUKA CATATAN TERSEMBUNYI
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -506,6 +526,7 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
           </div>
         </div>
       )}
+      {showNotes && <HiddenNotesModal onClose={() => setShowNotes(false)} />}
     </section>
   );
 }
