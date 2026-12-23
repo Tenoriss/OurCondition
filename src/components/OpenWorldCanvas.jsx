@@ -466,6 +466,42 @@ function makePalmTruckScene() {
   return g;
 }
 
+// Scene 7 (Adegan 7): "7. Papan di Tengah Kebun" — Three conflicting ownership signboards!
+function makePalmFlagsScene() {
+  const g = makePalmFieldScene();
+  const addBoard = (title, sub, bg, border, fg, x, z, rotY = 0) => {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 192;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 512, 192);
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 14;
+    ctx.strokeRect(7, 7, 498, 178);
+    ctx.fillStyle = fg;
+    ctx.font = 'bold 48px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(title, 256, 82);
+    ctx.font = 'bold 28px sans-serif';
+    ctx.fillText(sub, 256, 138);
+    const board = new THREE.Mesh(
+      new THREE.BoxGeometry(3.4, 1.3, 0.14),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) })
+    );
+    board.position.set(x, 2.0, z);
+    board.rotation.y = rotY;
+    g.add(board);
+    const pole = toonMesh(new THREE.CylinderGeometry(0.08, 0.1, 2.0, 6), '#475569', false);
+    pole.position.set(x, 1.0, z);
+    g.add(pole);
+  };
+  addBoard('MILIK BUMN', 'PT PALMA NUSA RAYA', '#1e3a8a', '#fef08a', '#ffffff', -3.6, -1.8, 0.18);
+  addBoard('SITAAN SATGAS', 'DILARANG MASUK', '#dc2626', '#ffffff', '#fef08a', 0.4, -2.5, 0);
+  addBoard('KEBUN KAKEK', 'MILIK BU SARI • 1982', '#166534', '#fde047', '#ffffff', 4.4, -1.6, -0.18);
+  return g;
+}
+
 function makeMinistryCourtyard() {
   const g = new THREE.Group();
 
@@ -1541,7 +1577,7 @@ export default function OpenWorldCanvas({
                       [-2.6, -1.8, 0.8, 1.6],   // Umbul-umbul rear left
                       [1.8, 2.6, 0.8, 1.6]      // Umbul-umbul rear right
                     ]
-                : idx === 4 || idx === 5
+                : idx === 4 || idx === 5 || idx === 6
                   ? [
                       [-8.2, -0.8, -6.4, -5.2], // Giant "LAHAN SITAAN 4,2 JUTA HA" signboard
                       [-8.9, -4.1, 1.3, 2.3],   // Left red-white barrier
@@ -1550,6 +1586,13 @@ export default function OpenWorldCanvas({
                         ? [
                             [2.1, 7.6, -4.2, -0.2], // Parked harvest truck (solid margin)
                             [2.4, 7.2, -5.8, -4.6]  // "DASAR HUKUM: ?" warning sign
+                          ]
+                        : []),
+                      ...(idx === 6
+                        ? [
+                            [-5.5, -1.7, -2.5, -1.1], // "MILIK BUMN" signboard
+                            [-1.5, 2.3, -3.2, -1.8],  // "SITAAN SATGAS" signboard
+                            [2.5, 6.3, -2.3, -0.9]    // "KEBUN KAKEK" signboard
                           ]
                         : [])
                     ]
@@ -1676,7 +1719,7 @@ export default function OpenWorldCanvas({
     // Hide default green grass & village houses on Scene 1 (replaced by full 3D ministry courtyard)
     w.sceneIdx = sceneIdx;
     const isCity = sceneIdx === 0 || sceneIdx === 2;
-    w.villageGroup.visible = !isCity && sceneIdx !== 1 && sceneIdx !== 3 && sceneIdx !== 4 && sceneIdx !== 5;
+    w.villageGroup.visible = !isCity && sceneIdx !== 1 && sceneIdx !== 3 && sceneIdx !== 4 && sceneIdx !== 5 && sceneIdx !== 6;
     w.defaultGroundGroup.visible = !isCity;
 
     w.resetNear();
@@ -1718,6 +1761,12 @@ export default function OpenWorldCanvas({
       w.npcGroup.visible = true;
       w.targetPos.set(0, 0, 6.2);
       w.ring.position.set(0, 0.06, 6.2);
+    } else if (sceneIdx === 6) {
+      const palmFlags = makePalmFlagsScene();
+      w.backdropGroup.add(palmFlags);
+      w.npcGroup.visible = true;
+      w.targetPos.set(-6.5, 0, 6.5);
+      w.ring.position.set(-6.5, 0.06, 6.5);
     } else {
       w.npcGroup.visible = true;
       w.targetPos.set(0, 0, -1.5);
