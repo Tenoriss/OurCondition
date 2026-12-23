@@ -1084,9 +1084,9 @@ function makeTree(palm = false) {
     }
   } else {
     getTreeMat(({ mat, aspect }) => {
-      const h = 5.2;
+      const h = 7.2;
       const plane = new THREE.Mesh(new THREE.PlaneGeometry(h * aspect, h), mat);
-      plane.position.y = h / 2 - 0.15;
+      plane.position.y = h / 2 - 0.18;
       g.add(plane);
     });
   }
