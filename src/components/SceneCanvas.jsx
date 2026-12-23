@@ -459,7 +459,7 @@ export default function SceneCanvas({ sceneKey }) {
         break;
       case 'four_signs':
         addGround('#8d9968');
-        addSign('BUMN', -2.8, 1.3, -0.6, '#1e3a8a', '#ffffff', 1.5);
+        addSign('BUMAG', -2.8, 1.3, -0.6, '#1e3a8a', '#ffffff', 1.5);
         addSign('SATGAS', -0.9, 1.5, 0.2, '#11131a', '#ffd23f', 1.7);
         addSign('KOPERASI MITRA', 1.1, 1.2, -0.2, '#d92626', '#ffffff', 2.4);
         addSign('LUAS: ???', 3.1, 1.4, 0.3, '#fffbe6', '#11131a', 1.9);
@@ -489,7 +489,7 @@ export default function SceneCanvas({ sceneKey }) {
       case 'kopdes_truck':
         addGround('#94a3b8');
         addCoop(-2.2, -1.4, 0);
-        addTruck(1.2, 0.3, 'KOPDES');
+        addTruck(1.2, 0.3, 'KOPDESAJA');
         addChar('sari', -0.5, 1.8, 0);
         break;
       default:

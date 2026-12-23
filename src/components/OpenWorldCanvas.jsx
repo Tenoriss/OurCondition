@@ -316,7 +316,7 @@ function makePeresmianScene() {
   bctx.fillStyle = '#dc2626';
   bctx.font = 'bold 52px sans-serif';
   bctx.textAlign = 'center';
-  bctx.fillText('PERESMIAN KOPDES', 384, 76);
+  bctx.fillText('PERESMIAN KOPDESAJA', 384, 76);
   bctx.fillStyle = '#111827';
   bctx.font = 'bold 42px sans-serif';
   bctx.fillText('MERAH PUTIH', 384, 134);
@@ -516,7 +516,7 @@ function makePalmFlagsScene() {
     pole.position.set(x, 1.0, z);
     g.add(pole);
   };
-  addBoard('MILIK BUMN', 'PT PALMA NUSA RAYA', '#1e3a8a', '#fef08a', '#ffffff', -3.6, -1.8, 0.18);
+  addBoard('MILIK BUMAG', 'PT PALMA NUSA RAYA', '#1e3a8a', '#fef08a', '#ffffff', -3.6, -1.8, 0.18);
   addBoard('SITAAN SATGAS', 'DILARANG MASUK', '#dc2626', '#ffffff', '#fef08a', 0.4, -2.5, 0);
   addBoard('KEBUN KAKEK', 'MILIK BU SARI • 1982', '#166534', '#fde047', '#ffffff', 4.4, -1.6, -0.18);
   return g;
@@ -2012,7 +2012,7 @@ export default function OpenWorldCanvas({
       s.position.set(px, 0, pz + 1.4);
       w.propGroup.add(s);
     } else if (consequenceKey === 'four_signs') {
-      ['BUMN', 'SATGAS', 'MITRA', 'LUAS: ???'].forEach((t, i) => {
+      ['BUMAG', 'SATGAS', 'MITRA', 'LUAS: ???'].forEach((t, i) => {
         const s = makeSign(t, i % 2 ? '#ffd23f' : '#ffffff', '#11131a', 1.7, 1.3);
         s.position.set(px - 2.4 + i * 1.6, 0, pz);
         w.propGroup.add(s);
@@ -2021,7 +2021,7 @@ export default function OpenWorldCanvas({
       const tr = makeTruck();
       tr.position.set(px, 0, pz);
       w.propGroup.add(tr);
-      const s = makeSign(consequenceKey === 'kopdes_truck' ? 'KOPDES' : 'KSO', '#ffd23f', '#11131a', 2.0, 1.8);
+      const s = makeSign(consequenceKey === 'kopdes_truck' ? 'KOPDESAJA' : 'KSO', '#ffd23f', '#11131a', 2.0, 1.8);
       s.position.set(px, 0, pz + 1.1);
       w.propGroup.add(s);
     } else {

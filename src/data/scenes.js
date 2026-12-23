@@ -158,7 +158,7 @@ export const SCENES = [
     title: '5. Serah Terima Jutaan Hektare',
     setupScene: 'palm_field',
     opening: [
-      { who: 'bos', name: 'Pak Ilham', text: 'Seluruhnya diserahkan ke PT Palma Nusa Raya, BUMN kita.' },
+      { who: 'bos', name: 'Pak Ilham', text: 'Seluruhnya diserahkan ke PT Palma Nusa Raya, BUMAG kita.' },
       { who: 'kamu', name: 'Kiano', text: 'Berapa hektare, Pak?' },
       { who: 'bos', name: 'Pak Ilham', text: 'Banyak. Sekali.' }
     ],
@@ -182,9 +182,9 @@ export const SCENES = [
         ]
       },
       {
-        key: 'C', label: 'Serahkan hampir semuanya ke BUMN tanpa lelang', delta: [18, -16, -12],
+        key: 'C', label: 'Serahkan hampir semuanya ke BUMAG tanpa lelang', delta: [18, -16, -12],
         scene: 'palm_dense_bumn', sfx: 'SIKAT',
-        result: 'Sekitar dua pertiga ke BUMN, sekitar seperlima untuk dipulihkan.',
+        result: 'Sekitar dua pertiga ke BUMAG, sekitar seperlima untuk dipulihkan.',
         react: [
           { who: 'kamu', name: 'Kiano', text: 'Yang dipulihkan cuma segini?' },
           { who: 'bos', name: 'Pak Ilham', text: 'Itu tahap awal.' }
@@ -236,7 +236,7 @@ export const SCENES = [
     setupScene: 'palm_flags',
     opening: [
       { who: 'sari', name: 'Bu Sari', text: 'Kebun ini punya kakek saya, Mas.' },
-      { who: 'kamu', name: 'Kiano', text: 'Di sini ada papan BUMN dan papan satgas...' }
+      { who: 'kamu', name: 'Kiano', text: 'Di sini ada papan BUMAG dan papan satgas...' }
     ],
     choices: [
       {
@@ -249,7 +249,7 @@ export const SCENES = [
         ]
       },
       {
-        key: 'B', label: 'Pasang papan tambahan (BUMN, satgas, koperasi mitra)', delta: [14, -10, -12],
+        key: 'B', label: 'Pasang papan tambahan (BUMAG, satgas, koperasi mitra)', delta: [14, -10, -12],
         scene: 'four_signs', sfx: 'JEDUG!',
         result: 'Satu kebun, tiga papan, tiga angka luas.',
         react: [
@@ -311,7 +311,7 @@ export const SCENES = [
 
 export const FACTS = [
   'Target 80.000 koperasi; kritik soal Dana Desa sebagai jaminan, lokasi di hutan dan dekat kuburan (DPR, Juni 2026), pengurus ditunjuk kades, pintu menghadap sawah, pelatihan manajer bergaya militer (YLBHI, Juli 2026).',
-  'Dari lahan sitaan sekitar 6,2 juta ha, sekitar 68% (4,23 juta ha) ke BUMN pengelola dan sekitar 18% (1,14 juta ha) ke kementerian kehutanan; dari 1,7 juta ha terverifikasi hingga Juli 2026, sekitar 730.000 ha (43%) terkonfirmasi kebun sawit.',
-  'PP yang eksplisit mengatur penyerahan lahan ke BUMN terbit tujuh bulan setelah penyitaan dan penyerahan berjalan; mandat meluas ke jagung, kedelai, singkong untuk bioetanol.',
+  'Dari lahan sitaan sekitar 6,2 juta ha, sekitar 68% (4,23 juta ha) ke BUMAG pengelola dan sekitar 18% (1,14 juta ha) ke kementerian kehutanan; dari 1,7 juta ha terverifikasi hingga Juli 2026, sekitar 730.000 ha (43%) terkonfirmasi kebun sawit.',
+  'PP yang eksplisit mengatur penyerahan lahan ke BUMAG terbit tujuh bulan setelah penyitaan dan penyerahan berjalan; mandat meluas ke jagung, kedelai, singkong untuk bioetanol.',
   'Rencana 10 sampai 18 pabrik CPO koperasi pada 2027; truk berlogo koperasi mengangkut sawit di Rokan Hulu, Desember 2026, saat operasional koperasi setempat belum dimulai.'
 ];
