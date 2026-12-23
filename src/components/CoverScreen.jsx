@@ -74,7 +74,12 @@ export default function CoverScreen({
           </p>
           <span className="cover-note">
             Tokoh dan lembaga fiktif. Situasinya terinspirasi pemberitaan nyata. ·{' '}
-            <a href="/privacy.html" style={{ color: 'inherit', textDecoration: 'underline' }}>
+            <a
+              href="/privacy.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'inherit', textDecoration: 'underline' }}
+            >
               Kebijakan Privasi
             </a>
           </span>
