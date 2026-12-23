@@ -342,7 +342,16 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
           </p>
 
           <p style={{ margin: '10px 0 4px 0', fontWeight: 800, color: '#facc15' }}>VERSI 2 SEDANG DIPERSIAPKAN.</p>
-          <p style={{ margin: '0 0 10px 0', fontStyle: 'italic' }}>Dan sepertinya... target berikutnya belum selesai dibuat.</p>
+          <p style={{ margin: '0 0 8px 0', fontStyle: 'italic' }}>Dan sepertinya... target berikutnya belum selesai dibuat.</p>
+          <ul style={{ margin: '0 0 14px 18px', padding: 0, lineHeight: 1.7 }}>
+            <li><strong>Karakter baru:</strong> kehadiran teman-teman Kiano yang ikut mewarnai cerita.</li>
+            <li><strong>Masalah baru:</strong> isu dan dilema baru yang terjadi di &ldquo;suatu negara&rdquo;.</li>
+            <li><strong>Ganti peran (Multi-Role):</strong> pemain tidak harus menjadi Kiano — bisa bermain sebagai <strong>Pak Ilham, Bu Sari, Pak Kades,</strong> hingga <strong>Calon Manajer</strong>.</li>
+            <li><strong>Usulan pemain:</strong> fitur dan cerita baru berdasarkan masukan langsung dari kalian!</li>
+          </ul>
+          <p style={{ margin: '0 0 14px 0', fontSize: '0.88rem', color: '#cbd5e1' }}>
+            Kirim ide, kritik, atau saran ke email developer: <strong style={{ color: '#facc15' }}>[email developer menyusul]</strong>
+          </p>
           <p style={{ margin: '0 0 4px 0', fontWeight: 700 }}>Terima kasih sudah bermain.</p>
           <p style={{ margin: 0 }}>Sampai bertemu di tenggat berikutnya!</p>
           <div style={{ marginTop: '14px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
