@@ -76,7 +76,10 @@ export default function App() {
       }
     };
 
-    supabase.auth.getSession().then(({ data }) => hydrate(data?.session?.user));
+    supabase.auth
+      .getSession()
+      .then(({ data }) => hydrate(data?.session?.user))
+      .catch(() => {});
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
       hydrate(session?.user);
     });
