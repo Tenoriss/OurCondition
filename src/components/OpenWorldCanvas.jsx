@@ -1872,7 +1872,7 @@ export default function OpenWorldCanvas({
       renderer.dispose();
       worldRef.current = null;
     };
-  }, [retryKey]);
+  }, []);
 
   // Reposition NPC & objective ring when scene changes
   useEffect(() => {
