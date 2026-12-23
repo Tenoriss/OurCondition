@@ -255,6 +255,100 @@ function makeSign(text, bg = '#fffbe6', fg = '#11131a', w = 2.6, y = 1.4) {
   return group;
 }
 
+// Scene 4 (Adegan 4): "4. Hari Peresmian" — Koperasi Desa Merah Putih inauguration stage!
+function makePeresmianScene() {
+  const g = new THREE.Group();
+
+  // Main KOPDES Merah Putih building centered for the big inauguration photo
+  const kBase = toonMesh(new THREE.BoxGeometry(9.6, 0.32, 5.0), '#cbd5e1');
+  kBase.position.set(0, 0.16, -6.8);
+  g.add(kBase);
+  const kRed = toonMesh(new THREE.BoxGeometry(9.0, 0.95, 4.0), '#dc2626');
+  kRed.position.set(0, 0.78, -6.8);
+  g.add(kRed);
+  const kWall = toonMesh(new THREE.BoxGeometry(9.0, 1.9, 4.0), '#f8fafc');
+  kWall.position.set(0, 2.2, -6.8);
+  g.add(kWall);
+  const kRoof = toonMesh(new THREE.ConeGeometry(6.3, 2.0, 4), '#c0663d');
+  kRoof.rotation.y = Math.PI / 4;
+  kRoof.scale.set(1.25, 1, 0.78);
+  kRoof.position.set(0, 4.35, -6.8);
+  g.add(kRoof);
+  const kDoor = toonMesh(new THREE.BoxGeometry(2.2, 1.9, 0.08), '#475569', false);
+  kDoor.position.set(0, 1.25, -4.78);
+  g.add(kDoor);
+
+  // Festive red inauguration ribbon across the doorway
+  const ribbon = toonMesh(new THREE.BoxGeometry(2.8, 0.18, 0.12), '#ef4444', false);
+  ribbon.position.set(0, 1.45, -4.5);
+  g.add(ribbon);
+
+  // Giant bright banner signboard: PERESMIAN KOPDES MERAH PUTIH
+  const bc = document.createElement('canvas');
+  bc.width = 768;
+  bc.height = 192;
+  const bctx = bc.getContext('2d');
+  bctx.fillStyle = '#ffffff';
+  bctx.fillRect(0, 0, 768, 192);
+  bctx.strokeStyle = '#dc2626';
+  bctx.lineWidth = 14;
+  bctx.strokeRect(7, 7, 754, 178);
+  bctx.fillStyle = '#dc2626';
+  bctx.font = 'bold 52px sans-serif';
+  bctx.textAlign = 'center';
+  bctx.fillText('PERESMIAN KOPDES', 384, 76);
+  bctx.fillStyle = '#111827';
+  bctx.font = 'bold 42px sans-serif';
+  bctx.fillText('MERAH PUTIH', 384, 134);
+  const sign = new THREE.Mesh(
+    new THREE.BoxGeometry(5.6, 1.35, 0.16),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(bc) })
+  );
+  sign.position.set(0, 2.75, -4.2);
+  g.add(sign);
+
+  // Red carpet leading straight toward the inauguration steps
+  const carpet = new THREE.Mesh(
+    new THREE.BoxGeometry(2.6, 0.05, 8.8),
+    new THREE.MeshBasicMaterial({ color: '#dc2626' })
+  );
+  carpet.position.set(0, 0.04, -0.2);
+  g.add(carpet);
+
+  // Festive red-white standing flags (umbul-umbul) flanking the red carpet
+  [[-2.2, -3.2], [2.2, -3.2], [-2.2, 1.2], [2.2, 1.2]].forEach(([fx, fz]) => {
+    const fPole = toonMesh(new THREE.CylinderGeometry(0.04, 0.05, 3.6, 6), '#e2e8f0', false);
+    fPole.position.set(fx, 1.8, fz);
+    g.add(fPole);
+    const fFlag = new THREE.Mesh(
+      new THREE.BoxGeometry(0.55, 1.8, 0.04),
+      new THREE.MeshBasicMaterial({ color: fx < 0 ? '#dc2626' : '#ffffff' })
+    );
+    fFlag.position.set(fx + (fx < 0 ? -0.3 : 0.3), 2.5, fz);
+    g.add(fFlag);
+  });
+
+  // Tall Indonesian flag on the left of the building
+  const mPole = toonMesh(new THREE.CylinderGeometry(0.06, 0.08, 5.2, 8), '#e2e8f0', false);
+  mPole.position.set(-5.8, 2.6, -5.2);
+  g.add(mPole);
+  const mRed = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.44, 0.04), new THREE.MeshBasicMaterial({ color: '#dc2626' }));
+  mRed.position.set(-5.1, 4.95, -5.2);
+  g.add(mRed);
+  const mWhite = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.44, 0.04), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
+  mWhite.position.set(-5.1, 4.5, -5.2);
+  g.add(mWhite);
+
+  // Tall orange-fruit shade trees framing the ceremony
+  [[-9.5, -4.5], [9.5, -4.5], [-11.5, 4.5], [11.5, 4.5]].forEach(([tx, tz]) => {
+    const t = makeTree(false);
+    t.position.set(tx, 0, tz);
+    g.add(t);
+  });
+
+  return g;
+}
+
 function makeMinistryCourtyard() {
   const g = new THREE.Group();
 
