@@ -2034,40 +2034,13 @@ export default function OpenWorldCanvas({
   return (
     <div ref={containerRef} style={{ position: 'absolute', inset: 0 }}>
       {!webglFailed ? (
-        <canvas key={retryKey} ref={canvasRef} className="gl-canvas" />
+        <canvas ref={canvasRef} className="gl-canvas" />
       ) : (
         <div className="webgl-fallback">
           <div>Mode teks aktif (WebGL tidak tersedia di perangkat ini).</div>
           <div style={{ fontSize: '0.85rem', fontWeight: 600 }}>
             Klik tombol &quot;Mulai Dialog&quot; di kanan atas untuk lanjut.
           </div>
-          {webglErr && (
-            <div style={{ fontSize: '0.72rem', opacity: 0.75, marginTop: '6px', maxWidth: '420px' }}>
-              Detail: {webglErr}
-            </div>
-          )}
-          <button
-            type="button"
-            onClick={() => {
-              setWebglErr('');
-              setWebglFailed(false);
-              setRetryKey((k) => k + 1);
-            }}
-            style={{
-              marginTop: '12px',
-              padding: '8px 16px',
-              fontFamily: 'Bangers, sans-serif',
-              fontSize: '1rem',
-              letterSpacing: '0.05em',
-              background: '#facc15',
-              color: '#11131a',
-              border: '2px solid #11131a',
-              borderRadius: '6px',
-              cursor: 'pointer'
-            }}
-          >
-            🔄 COBA MUAT ULANG 3D
-          </button>
         </div>
       )}
 
