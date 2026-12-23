@@ -254,9 +254,28 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
           </details>
         </div>
 
-        <button className="restart-btn" onClick={onRestart}>
-          Main Lagi
-        </button>
+        <div style={{ marginTop: '22px', display: 'flex', justifyContent: 'center' }}>
+          <button
+            onClick={onRestart}
+            style={{
+              fontFamily: 'Bangers, sans-serif',
+              fontSize: '1.5rem',
+              letterSpacing: '0.06em',
+              padding: '12px 38px',
+              background: '#facc15',
+              color: '#11131a',
+              border: '3px solid #11131a',
+              borderRadius: '8px',
+              boxShadow: '5px 5px 0 #11131a',
+              cursor: 'pointer',
+              transition: 'transform 0.1s ease'
+            }}
+            onMouseDown={(e) => { e.currentTarget.style.transform = 'translate(3px, 3px)'; e.currentTarget.style.boxShadow = '2px 2px 0 #11131a'; }}
+            onMouseUp={(e) => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = '5px 5px 0 #11131a'; }}
+          >
+            MAIN LAGI
+          </button>
+        </div>
       </div>
     </section>
   );
