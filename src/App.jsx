@@ -76,6 +76,7 @@ export default function App() {
       }
     };
 
+    if (!supabase) return () => { mounted = false; };
     supabase.auth
       .getSession()
       .then(({ data }) => hydrate(data?.session?.user))
