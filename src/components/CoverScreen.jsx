@@ -1,8 +1,10 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
+import HiddenNotesModal from './HiddenNotesModal.jsx';
 
 const TOTAL_ENDINGS = 4;
 
 export default function CoverScreen({ onStart }) {
+  const [showNotes, setShowNotes] = useState(false);
   const unlockedCount = useMemo(() => {
     try {
       const raw = localStorage.getItem('ls_unlocked_endings');
