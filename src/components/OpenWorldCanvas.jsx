@@ -1429,19 +1429,20 @@ export default function OpenWorldCanvas({
 
     // Hide default green grass & village houses on Scene 1 (replaced by full 3D ministry courtyard)
     w.sceneIdx = sceneIdx;
-    w.villageGroup.visible = sceneIdx !== 0 && sceneIdx !== 1;
-    w.defaultGroundGroup.visible = sceneIdx !== 0;
+    const isCity = sceneIdx === 0 || sceneIdx === 2;
+    w.villageGroup.visible = !isCity && sceneIdx !== 1;
+    w.defaultGroundGroup.visible = !isCity;
 
-    // Scene 1: Ministry | Scene 2: Balai Desa Joglo + village props
-    if (sceneIdx === 0) {
+    // Scene 1 & Scene 3: Ministry urban courtyard | Scene 2: Balai Desa Joglo + village props
+    if (isCity) {
       const courtyard = makeMinistryCourtyard();
       w.backdropGroup.add(courtyard);
       const ministry = makeMinistryBuilding();
       ministry.position.set(0, 0, -7.8);
       w.backdropGroup.add(ministry);
-      w.npcGroup.visible = false;
-      w.targetPos.set(0, 0, -3.5);
-      w.ring.position.set(0, 0.06, -3.5);
+      w.npcGroup.visible = sceneIdx === 2; // Scene 1: Pak Ilham inside; Scene 3: Pak Ilham greets outside
+      w.targetPos.set(0, 0, sceneIdx === 0 ? -3.5 : -1.5);
+      w.ring.position.set(0, 0.06, sceneIdx === 0 ? -3.5 : -1.5);
     } else if (sceneIdx === 1) {
       const balai = makeBalaiDesa();
       balai.position.set(0, 0, -6.2);
