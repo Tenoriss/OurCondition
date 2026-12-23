@@ -14,6 +14,19 @@ export default function CoverScreen({
   onOpenEndings
 }) {
   const [showNotes, setShowNotes] = useState(false);
+  const [showTrailerPrompt, setShowTrailerPrompt] = useState(() => {
+    try {
+      return sessionStorage.getItem('ls_seen_trailer_prompt') !== '1';
+    } catch {
+      return true;
+    }
+  });
+  const [showTrailerVideo, setShowTrailerVideo] = useState(false);
+
+  const dismissPrompt = () => {
+    try { sessionStorage.setItem('ls_seen_trailer_prompt', '1'); } catch {}
+    setShowTrailerPrompt(false);
+  };
   const unlockedCount = useMemo(() => {
     try {
       const raw = localStorage.getItem('ls_unlocked_endings');
@@ -211,6 +224,176 @@ export default function CoverScreen({
         </div>
       </div>
       {showNotes && <HiddenNotesModal onClose={() => setShowNotes(false)} />}
+
+      {showTrailerPrompt && !showTrailerVideo && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 9998,
+            background: 'rgba(9, 13, 22, 0.86)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px'
+          }}
+        >
+          <div
+            style={{
+              width: 'min(480px, 100%)',
+              background: '#fef9e7',
+              border: '4px solid #11131a',
+              borderRadius: '12px',
+              boxShadow: '10px 10px 0 #11131a',
+              padding: '28px 24px',
+              textAlign: 'center',
+              color: '#11131a'
+            }}
+          >
+            <div
+              style={{
+                display: 'inline-block',
+                background: '#dc2626',
+                color: '#fef08a',
+                fontWeight: 900,
+                fontSize: '0.75rem',
+                letterSpacing: '0.1em',
+                padding: '4px 10px',
+                borderRadius: '4px',
+                marginBottom: '12px'
+              }}
+            >
+              TRAILER VERSI 1
+            </div>
+            <h2
+              style={{
+                margin: '0 0 10px 0',
+                fontFamily: 'Bangers, sans-serif',
+                fontSize: '2.1rem',
+                letterSpacing: '0.05em',
+                lineHeight: 1.05
+              }}
+            >
+              LAPORAN SELESAI*
+            </h2>
+            <p style={{ margin: '0 0 20px 0', fontSize: '0.96rem', fontWeight: 600, lineHeight: 1.5 }}>
+              Sebelum mulai bertugas, mau lihat cuplikan aksinya dulu?
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <button
+                type="button"
+                onClick={() => {
+                  dismissPrompt();
+                  setShowTrailerVideo(true);
+                }}
+                style={{
+                  fontFamily: 'Bangers, sans-serif',
+                  fontSize: '1.25rem',
+                  letterSpacing: '0.05em',
+                  padding: '12px 20px',
+                  background: '#facc15',
+                  color: '#11131a',
+                  border: '3px solid #11131a',
+                  borderRadius: '8px',
+                  boxShadow: '4px 4px 0 #11131a',
+                  cursor: 'pointer'
+                }}
+              >
+                🎬 nonton trailer yukk !!
+              </button>
+              <button
+                type="button"
+                onClick={dismissPrompt}
+                style={{
+                  fontFamily: 'Bangers, sans-serif',
+                  fontSize: '1.1rem',
+                  letterSpacing: '0.04em',
+                  padding: '10px 18px',
+                  background: '#ffffff',
+                  color: '#11131a',
+                  border: '2.5px solid #11131a',
+                  borderRadius: '8px',
+                  boxShadow: '3px 3px 0 #11131a',
+                  cursor: 'pointer'
+                }}
+              >
+                Gak ah mau langsung main
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showTrailerVideo && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 9999,
+            background: '#090d16',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px'
+          }}
+        >
+          <div
+            style={{
+              width: 'min(840px, 100%)',
+              background: '#0f172a',
+              border: '4px solid #facc15',
+              borderRadius: '12px',
+              boxShadow: '10px 10px 0 #11131a',
+              padding: '20px',
+              textAlign: 'center'
+            }}
+          >
+            <h3
+              style={{
+                margin: '0 0 12px 0',
+                fontFamily: 'Bangers, sans-serif',
+                fontSize: '1.8rem',
+                letterSpacing: '0.06em',
+                color: '#facc15'
+              }}
+            >
+              🎬 TRAILER RESMI — LAPORAN SELESAI* (V1)
+            </h3>
+            <video
+              src="/assets/trailer_v1.mp4"
+              controls
+              autoPlay
+              playsInline
+              style={{
+                width: '100%',
+                aspectRatio: '16 / 9',
+                background: '#000',
+                borderRadius: '8px',
+                border: '3px solid #facc15'
+              }}
+            />
+            <div style={{ marginTop: '14px', display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                onClick={() => setShowTrailerVideo(false)}
+                style={{
+                  fontFamily: 'Bangers, sans-serif',
+                  fontSize: '1.15rem',
+                  letterSpacing: '0.05em',
+                  padding: '10px 22px',
+                  background: '#facc15',
+                  color: '#11131a',
+                  border: '2.5px solid #11131a',
+                  borderRadius: '8px',
+                  cursor: 'pointer'
+                }}
+              >
+                LANJUT KE GAME →
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
