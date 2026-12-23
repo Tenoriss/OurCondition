@@ -350,7 +350,10 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
             <li><strong>Usulan pemain:</strong> fitur dan cerita baru berdasarkan masukan langsung dari kalian!</li>
           </ul>
           <p style={{ margin: '0 0 14px 0', fontSize: '0.88rem', color: '#cbd5e1' }}>
-            Kirim ide, kritik, atau saran ke email developer: <strong style={{ color: '#facc15' }}>[email developer menyusul]</strong>
+            Kirim ide, kritik, atau saran ke email developer:{' '}
+            <a href="mailto:fstanlye@gmail.com" style={{ color: '#facc15', fontWeight: 800, textDecoration: 'underline' }}>
+              fstanlye@gmail.com
+            </a>
           </p>
           <p style={{ margin: '0 0 4px 0', fontWeight: 700 }}>Terima kasih sudah bermain.</p>
           <p style={{ margin: 0 }}>Sampai bertemu di tenggat berikutnya!</p>
