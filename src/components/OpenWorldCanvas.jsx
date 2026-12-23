@@ -1319,7 +1319,19 @@ export default function OpenWorldCanvas({
                     [9.9, 14.5, 2.7, 6.1],        // Kandang hewan (area rumput kanan, jauh dari jalan)
                     [18.2, 24.2, -10.8, -6.4]     // Bangunan KOPDES
                   ]
-                : [];
+                : [
+                    // Default village scenes (Adegan 4–8): Coop, Bank, and all trees
+                    [-9.8, -4.2, -8.4, -3.6],
+                    [5.6, 10.4, -7.6, -4.4],
+                    [-13.9, -12.1, -10.9, -9.1],
+                    [-14.9, -13.1, 3.1, 4.9],
+                    [-10.9, -9.1, 9.1, 10.9],
+                    [10.1, 11.9, -12.9, -11.1],
+                    [13.1, 14.9, 5.1, 6.9],
+                    [11.1, 12.9, 11.1, 12.9],
+                    [-4.9, -3.1, -14.9, -13.1],
+                    [4.1, 5.9, -14.9, -13.1]
+                  ];
           return boxes.some(([x0, x1, z0, z1]) => px > x0 && px < x1 && pz > z0 && pz < z1);
         };
         if (!blocked(nextX, player.position.z)) player.position.x = nextX;
