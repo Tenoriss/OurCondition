@@ -1301,7 +1301,7 @@ export default function OpenWorldCanvas({
           if (!worldRef.current) return false;
           const idx = worldRef.current.sceneIdx;
           const boxes =
-            idx === 0
+            idx === 0 || idx === 2
               ? [
                   [-7.4, 7.4, -10.5, -4.6], // Ministry building
                   [4.5, 9.1, -2.8, 1.2],    // Two parked ministry cars
