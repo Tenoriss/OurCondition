@@ -74,7 +74,12 @@ export default function CoverScreen({
             untuk melihat bagaimana angka di <em>Laporan</em> beradu dengan kenyataan di <em>Lapangan</em>{' '}
             dan kepercayaan <em>Warga</em>.
           </p>
-          <span className="cover-note">Tokoh dan lembaga fiktif. Situasinya terinspirasi pemberitaan nyata.</span>
+          <span className="cover-note">
+            Tokoh dan lembaga fiktif. Situasinya terinspirasi pemberitaan nyata. ·{' '}
+            <a href="/privacy.html" style={{ color: 'inherit', textDecoration: 'underline' }}>
+              Kebijakan Privasi
+            </a>
+          </span>
           <div style={{ marginTop: '12px', display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
             {!user ? (
               <button

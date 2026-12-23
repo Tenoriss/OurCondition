@@ -6,6 +6,17 @@ export default defineConfig({
   resolve: {
     dedupe: ['react', 'react-dom']
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          three: ['three'],
+          supabase: ['@supabase/supabase-js'],
+          react: ['react', 'react-dom']
+        }
+      }
+    }
+  },
   server: {
     host: '0.0.0.0',
     port: 5173,
