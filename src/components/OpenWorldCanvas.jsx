@@ -1765,10 +1765,16 @@ export default function OpenWorldCanvas({
       camera.position.y = 6.2;
       camera.lookAt(player.position.x, 1.1, player.position.z - 1.5);
 
-      // Ring pulse
+      // Ring pulse & calm grounded NPC activity (gesturing / briefing, never bouncing)
       if (!reducedMotion) {
         ring.scale.setScalar(1 + Math.sin(sec * 4) * 0.08);
-        npcGroup.position.y = Math.abs(Math.sin(sec * 2.6)) * 0.08;
+        npcGroup.position.y = 0;
+        const npcMesh = npcGroup.children[0];
+        if (npcMesh && npcMesh.userData) {
+          const u = npcMesh.userData;
+          if (u.rightArm) u.rightArm.rotation.x = -0.55 + Math.sin(sec * 2.2) * 0.18;
+          if (u.leftArm) u.leftArm.rotation.x = -0.15 + Math.sin(sec * 1.4 + 1.0) * 0.08;
+        }
       }
 
       // Moving truck on south road — visible ONLY in city scene (Adegan 1)
