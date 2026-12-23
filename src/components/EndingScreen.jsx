@@ -357,9 +357,6 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
           <p style={{ margin: '0 0 4px 0', fontWeight: 700 }}>Terima kasih sudah bermain.</p>
           <p style={{ margin: 0 }}>Sampai bertemu di tenggat berikutnya!</p>
           <div style={{ marginTop: '14px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.84rem', color: '#94a3b8' }}>
-              {showCredits ? 'Credits ditampilkan.' : `Credits muncul otomatis dalam ${countdown} detik...`}
-            </span>
             <button
               onClick={() => setShowCredits(true)}
               style={{
