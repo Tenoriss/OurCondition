@@ -1469,13 +1469,13 @@ export default function OpenWorldCanvas({
     setLoadPct(0);
     let pct = 0;
     const iv = setInterval(() => {
-      pct = Math.min(100, pct + Math.floor(Math.random() * 14 + 10));
+      pct = Math.min(100, pct + 2);
       setLoadPct(pct);
       if (pct >= 100) {
         clearInterval(iv);
-        setTimeout(() => setLoadPct(null), 260);
+        setTimeout(() => setLoadPct(null), 550);
       }
-    }, 95);
+    }, 52);
     return () => clearInterval(iv);
   }, [sceneIdx]);
 
