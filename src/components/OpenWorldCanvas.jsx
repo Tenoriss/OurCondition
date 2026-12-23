@@ -741,7 +741,7 @@ function makeBalaiDesa() {
   const kRoof = toonMesh(new THREE.ConeGeometry(5.6, 1.9, 4), '#c0663d');
   kRoof.rotation.y = Math.PI / 4;
   kRoof.scale.set(1.26, 1, 0.78);
-  kRoof.position.y = 3.95;
+  kRoof.position.y = 4.25;
   kopdes.add(kRoof);
   const kVeranda = toonMesh(new THREE.BoxGeometry(8.6, 0.2, 1.5), '#c0663d');
   kVeranda.position.set(0, 2.75, 2.1);
