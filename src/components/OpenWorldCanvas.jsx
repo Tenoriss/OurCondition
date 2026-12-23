@@ -1303,10 +1303,12 @@ export default function OpenWorldCanvas({
           const boxes =
             idx === 0 || idx === 2
               ? [
-                  [-7.4, 7.4, -10.5, -4.6], // Ministry building
-                  [4.5, 9.1, -2.8, 1.2],    // Two parked ministry cars
-                  [-12.0, -8.8, 3.2, 4.4],  // Left perimeter fence
-                  [8.8, 12.0, 3.2, 4.4]     // Right perimeter fence
+                  [-7.4, 7.4, -10.5, -4.6],   // Ministry building
+                  [4.1, 9.6, -3.4, 1.8],      // Two parked ministry cars (generous solid margin)
+                  [-12.0, -8.8, 3.2, 4.4],    // Left perimeter fence
+                  [8.8, 12.0, 3.2, 4.4],      // Right perimeter fence
+                  [-20.0, -13.0, -14.0, 6.0], // Left flanking ruko & buildings
+                  [13.0, 20.0, -14.0, 6.0]    // Right flanking ruko & buildings
                 ]
               : idx === 1
                 ? [
