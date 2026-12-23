@@ -430,6 +430,42 @@ function makePalmFieldScene() {
   return g;
 }
 
+// Scene 6 (Adegan 6): "6. Dasar Hukumnya Mana?" — Harvest truck parked inside seized palm field!
+function makePalmTruckScene() {
+  const g = makePalmFieldScene();
+  const harvestTruck = makeTruck();
+  harvestTruck.scale.setScalar(1.65);
+  harvestTruck.position.set(4.8, 0, -2.2);
+  harvestTruck.rotation.y = -0.35;
+  g.add(harvestTruck);
+
+  // Warning signboard: DASAR HUKUM: ? / ATURAN MENYUSUL
+  const wc = document.createElement('canvas');
+  wc.width = 512;
+  wc.height = 192;
+  const wctx = wc.getContext('2d');
+  wctx.fillStyle = '#dc2626';
+  wctx.fillRect(0, 0, 512, 192);
+  wctx.strokeStyle = '#fef08a';
+  wctx.lineWidth = 14;
+  wctx.strokeRect(7, 7, 498, 178);
+  wctx.fillStyle = '#fef08a';
+  wctx.font = 'bold 52px sans-serif';
+  wctx.textAlign = 'center';
+  wctx.fillText('DASAR HUKUM: ?', 256, 82);
+  wctx.fillStyle = '#ffffff';
+  wctx.font = 'bold 28px sans-serif';
+  wctx.fillText('PANEN JALAN • ATURAN MENYUSUL', 256, 138);
+  const wSign = new THREE.Mesh(
+    new THREE.BoxGeometry(4.4, 1.6, 0.18),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(wc) })
+  );
+  wSign.position.set(4.8, 2.2, -5.2);
+  g.add(wSign);
+
+  return g;
+}
+
 function makeMinistryCourtyard() {
   const g = new THREE.Group();
 
@@ -1505,11 +1541,17 @@ export default function OpenWorldCanvas({
                       [-2.6, -1.8, 0.8, 1.6],   // Umbul-umbul rear left
                       [1.8, 2.6, 0.8, 1.6]      // Umbul-umbul rear right
                     ]
-                : idx === 4
+                : idx === 4 || idx === 5
                   ? [
                       [-8.2, -0.8, -6.4, -5.2], // Giant "LAHAN SITAAN 4,2 JUTA HA" signboard
                       [-8.9, -4.1, 1.3, 2.3],   // Left red-white barrier
-                      [4.1, 8.9, 1.3, 2.3]      // Right red-white barrier
+                      [4.1, 8.9, 1.3, 2.3],     // Right red-white barrier
+                      ...(idx === 5
+                        ? [
+                            [2.1, 7.6, -4.2, -0.2], // Parked harvest truck (solid margin)
+                            [2.4, 7.2, -5.8, -4.6]  // "DASAR HUKUM: ?" warning sign
+                          ]
+                        : [])
                     ]
                 : [
                     // Default village scenes (Adegan 4–8): Coop, Bank, and all trees
@@ -1634,7 +1676,7 @@ export default function OpenWorldCanvas({
     // Hide default green grass & village houses on Scene 1 (replaced by full 3D ministry courtyard)
     w.sceneIdx = sceneIdx;
     const isCity = sceneIdx === 0 || sceneIdx === 2;
-    w.villageGroup.visible = !isCity && sceneIdx !== 1 && sceneIdx !== 3 && sceneIdx !== 4;
+    w.villageGroup.visible = !isCity && sceneIdx !== 1 && sceneIdx !== 3 && sceneIdx !== 4 && sceneIdx !== 5;
     w.defaultGroundGroup.visible = !isCity;
 
     w.resetNear();
@@ -1670,6 +1712,12 @@ export default function OpenWorldCanvas({
       w.npcGroup.visible = true;
       w.targetPos.set(5.5, 0, 4.5);
       w.ring.position.set(5.5, 0.06, 4.5);
+    } else if (sceneIdx === 5) {
+      const palmTruck = makePalmTruckScene();
+      w.backdropGroup.add(palmTruck);
+      w.npcGroup.visible = true;
+      w.targetPos.set(0, 0, 6.2);
+      w.ring.position.set(0, 0.06, 6.2);
     } else {
       w.npcGroup.visible = true;
       w.targetPos.set(0, 0, -1.5);
