@@ -1463,6 +1463,7 @@ export default function OpenWorldCanvas({
   const canvasRef = useRef(null);
   const worldRef = useRef(null);
   const [webglFailed, setWebglFailed] = useState(false);
+  const [webglErr, setWebglErr] = useState('');
   const [loadPct, setLoadPct] = useState(null);
 
   useEffect(() => {
@@ -1505,7 +1506,8 @@ export default function OpenWorldCanvas({
         renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'default' });
         renderer.setPixelRatio(1);
         renderer.shadowMap.enabled = false;
-      } catch {
+      } catch (e2) {
+        setWebglErr(String(e2?.message || e2 || 'Unknown WebGL error'));
         setWebglFailed(true);
         return;
       }
