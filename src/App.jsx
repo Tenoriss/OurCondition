@@ -22,6 +22,39 @@ export default function App() {
   const [consequenceKey, setConsequenceKey] = useState(null);
   const [sfxText, setSfxText] = useState(null);
   const [muted, setMuted] = useState(true);
+  const bgmRef = useRef(null);
+  const bgmSrcRef = useRef('');
+
+  useEffect(() => {
+    const src =
+      screen === 'start'
+        ? '/assets/audio/bgm_cover.mp3'
+        : screen === 'ending'
+          ? '/assets/audio/bgm_ending.mp3'
+          : idx === 0 || idx === 2
+            ? '/assets/audio/bgm_city.mp3'
+            : '/assets/audio/bgm_village.mp3';
+
+    if (!bgmRef.current) {
+      const a = new Audio();
+      a.loop = true;
+      a.volume = 0.38;
+      bgmRef.current = a;
+    }
+
+    if (bgmSrcRef.current !== src) {
+      bgmSrcRef.current = src;
+      bgmRef.current.src = src;
+    }
+
+    if (muted) {
+      bgmRef.current.pause();
+    } else {
+      bgmRef.current.play().catch(() => {
+        // Ignore missing audio file or autoplay restriction until user interacts
+      });
+    }
+  }, [screen, idx, muted]);
   const [showHelp, setShowHelp] = useState(false);
   const [showPrologue, setShowPrologue] = useState(false);
   const [showSceneIntro, setShowSceneIntro] = useState(false);
