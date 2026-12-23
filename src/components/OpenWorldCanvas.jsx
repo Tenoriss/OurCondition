@@ -2038,6 +2038,11 @@ export default function OpenWorldCanvas({
           <div style={{ fontSize: '0.85rem', fontWeight: 600 }}>
             Klik tombol &quot;Mulai Dialog&quot; di kanan atas untuk lanjut.
           </div>
+          {webglErr && (
+            <div style={{ fontSize: '0.72rem', opacity: 0.75, marginTop: '6px', maxWidth: '420px' }}>
+              Detail: {webglErr}
+            </div>
+          )}
         </div>
       )}
 
