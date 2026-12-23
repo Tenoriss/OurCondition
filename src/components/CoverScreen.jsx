@@ -12,6 +12,7 @@ export default function CoverScreen({
   onOpenEndings
 }) {
   const [showNotes, setShowNotes] = useState(false);
+  const [showPrivacy, setShowPrivacy] = useState(false);
   const [showTrailerPrompt, setShowTrailerPrompt] = useState(() => {
     try {
       return sessionStorage.getItem('ls_seen_trailer_prompt') !== '1';
