@@ -1321,6 +1321,15 @@ export default function OpenWorldCanvas({
                     [9.9, 14.5, 2.7, 6.1],        // Kandang hewan (area rumput kanan, jauh dari jalan)
                     [18.2, 24.2, -10.8, -6.4]     // Bangunan KOPDES
                   ]
+                : idx === 3
+                  ? [
+                      [-5.1, 5.1, -9.4, -4.3],  // KOPDES Merah Putih main building
+                      [-6.3, -5.3, -5.7, -4.7], // Indonesian flagpole
+                      [-2.6, -1.8, -3.6, -2.8], // Umbul-umbul front left
+                      [1.8, 2.6, -3.6, -2.8],   // Umbul-umbul front right
+                      [-2.6, -1.8, 0.8, 1.6],   // Umbul-umbul rear left
+                      [1.8, 2.6, 0.8, 1.6]      // Umbul-umbul rear right
+                    ]
                 : [
                     // Default village scenes (Adegan 4–8): Coop, Bank, and all trees
                     [-9.8, -4.2, -8.4, -3.6],
@@ -1468,6 +1477,12 @@ export default function OpenWorldCanvas({
       w.npcGroup.visible = true;
       w.targetPos.set(0, 0, -1.5);
       w.ring.position.set(0, 0.06, -1.5);
+    } else if (sceneIdx === 3) {
+      const peresmian = makePeresmianScene();
+      w.backdropGroup.add(peresmian);
+      w.npcGroup.visible = true;
+      w.targetPos.set(-4.2, 0, 2.8);
+      w.ring.position.set(-4.2, 0.06, 2.8);
     } else {
       w.npcGroup.visible = true;
       w.targetPos.set(0, 0, -1.5);
