@@ -64,7 +64,7 @@ export default function HiddenNotesModal({ onClose }) {
             {SECRET_TEASER.title}
           </h2>
           <video
-            src="/assets/tease_v2/teaser_v2.mp4"
+            src="/assets/teaser_v2/tease_v2.mp4"
             controls
             autoPlay
             playsInline
