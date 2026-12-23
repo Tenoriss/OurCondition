@@ -349,6 +349,87 @@ function makePeresmianScene() {
   return g;
 }
 
+// Scene 5 (Adegan 5): "5. Serah Terima Jutaan Hektare" — PT Palma Nusa Raya seized palm field!
+function makePalmFieldScene() {
+  const g = new THREE.Group();
+
+  // Panoramic oil palm plantation backdrop (reusing public/assets/sawit.png with black knockout)
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.src = '/assets/sawit.png';
+  img.onload = () => {
+    const c = document.createElement('canvas');
+    c.width = img.width;
+    c.height = img.height;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    const id = ctx.getImageData(0, 0, c.width, c.height);
+    const d = id.data;
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i] < 22 && d[i + 1] < 22 && d[i + 2] < 22) d[i + 3] = 0;
+    }
+    ctx.putImageData(id, 0, 0);
+    const tex = new THREE.CanvasTexture(c);
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.2, side: THREE.DoubleSide });
+    [-12, 0, 12].forEach((sx) => {
+      const plane = new THREE.Mesh(new THREE.PlaneGeometry(15, 8.5), mat);
+      plane.position.set(sx, 3.5, -10.5);
+      g.add(plane);
+    });
+  };
+
+  // Barren dry dirt clearing contrasting with the giant claim
+  const dirt = toonMesh(new THREE.BoxGeometry(20, 0.08, 12), '#9a7b56', false);
+  dirt.position.set(0, 0.03, -2.5);
+  g.add(dirt);
+
+  // Giant bold signboard: LAHAN SITAAN / 4,2 JUTA HA
+  const sc = document.createElement('canvas');
+  sc.width = 768;
+  sc.height = 256;
+  const sctx = sc.getContext('2d');
+  sctx.fillStyle = '#fef08a';
+  sctx.fillRect(0, 0, 768, 256);
+  sctx.strokeStyle = '#dc2626';
+  sctx.lineWidth = 16;
+  sctx.strokeRect(8, 8, 752, 240);
+  sctx.fillStyle = '#dc2626';
+  sctx.font = 'bold 54px sans-serif';
+  sctx.textAlign = 'center';
+  sctx.fillText('LAHAN SITAAN', 384, 78);
+  sctx.fillStyle = '#111827';
+  sctx.font = 'bold 64px sans-serif';
+  sctx.fillText('4,2 JUTA HA*', 384, 152);
+  sctx.font = 'bold 26px sans-serif';
+  sctx.fillText('PT PALMA NUSA RAYA  •  *VERIFIKASI MENYUSUL', 384, 210);
+  const sign = new THREE.Mesh(
+    new THREE.BoxGeometry(6.8, 2.2, 0.2),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc) })
+  );
+  sign.position.set(-4.5, 2.1, -5.8);
+  g.add(sign);
+  [-7.2, -1.8].forEach((px) => {
+    const post = toonMesh(new THREE.CylinderGeometry(0.12, 0.14, 2.2, 6), '#475569', false);
+    post.position.set(px, 1.1, -5.8);
+    g.add(post);
+  });
+
+  // Red-white striped seizure barrier posts flanking the foreground entrance
+  [[-6.5, 1.8], [6.5, 1.8]].forEach(([bx, bz]) => {
+    const bar = toonMesh(new THREE.BoxGeometry(4.2, 0.28, 0.24), '#dc2626');
+    bar.position.set(bx, 1.1, bz);
+    g.add(bar);
+    const legL = toonMesh(new THREE.BoxGeometry(0.2, 1.1, 0.2), '#f8fafc', false);
+    legL.position.set(bx - 1.7, 0.55, bz);
+    g.add(legL);
+    const legR = legL.clone();
+    legR.position.x = bx + 1.7;
+    g.add(legR);
+  });
+
+  return g;
+}
+
 function makeMinistryCourtyard() {
   const g = new THREE.Group();
 
@@ -1424,6 +1505,12 @@ export default function OpenWorldCanvas({
                       [-2.6, -1.8, 0.8, 1.6],   // Umbul-umbul rear left
                       [1.8, 2.6, 0.8, 1.6]      // Umbul-umbul rear right
                     ]
+                : idx === 4
+                  ? [
+                      [-8.2, -0.8, -6.4, -5.2], // Giant "LAHAN SITAAN 4,2 JUTA HA" signboard
+                      [-8.9, -4.1, 1.3, 2.3],   // Left red-white barrier
+                      [4.1, 8.9, 1.3, 2.3]      // Right red-white barrier
+                    ]
                 : [
                     // Default village scenes (Adegan 4–8): Coop, Bank, and all trees
                     [-9.8, -4.2, -8.4, -3.6],
@@ -1577,6 +1664,12 @@ export default function OpenWorldCanvas({
       w.npcGroup.visible = true;
       w.targetPos.set(-4.2, 0, 2.8);
       w.ring.position.set(-4.2, 0.06, 2.8);
+    } else if (sceneIdx === 4) {
+      const palm = makePalmFieldScene();
+      w.backdropGroup.add(palm);
+      w.npcGroup.visible = true;
+      w.targetPos.set(5.5, 0, 4.5);
+      w.ring.position.set(5.5, 0.06, 4.5);
     } else {
       w.npcGroup.visible = true;
       w.targetPos.set(0, 0, -1.5);
