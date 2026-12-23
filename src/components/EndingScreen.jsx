@@ -1,50 +1,117 @@
-import React from 'react';
-import SceneCanvas from './SceneCanvas.jsx';
+import React, { useEffect, useState } from 'react';
 import { FACTS } from '../data/scenes.js';
 
+const ALL_ENDINGS = [
+  {
+    id: 'real',
+    title: 'Lambat, Tapi Nyata',
+    stamp: 'DITERIMA WARGA',
+    image: '/assets/endings/real.png',
+    hint: 'Jaga Lapangan ≥ 75 dan Warga ≥ 75.'
+  },
+  {
+    id: 'viral',
+    title: 'Viral, Lalu Dicopot',
+    stamp: 'DIGANTI',
+    image: '/assets/endings/viral.png',
+    hint: 'Biarkan Lapangan ≤ 30 dan Warga ≤ 30.'
+  },
+  {
+    id: 'paper',
+    title: 'Laporan Hijau, Lapangan Sunyi',
+    stamp: 'TARGET TERCAPAI*',
+    image: '/assets/endings/paper.png',
+    hint: 'Jaga Lapangan ≤ 30 dengan Warga > 30.'
+  },
+  {
+    id: 'middle',
+    title: 'Jalan Tengah yang Goyah',
+    stamp: 'PERLU EVALUASI',
+    image: '/assets/endings/middle.png',
+    hint: 'Ambil pilihan kompromi di antara ekstrem.'
+  }
+];
+
+const STORAGE_KEY = 'ls_unlocked_endings';
+
+function loadUnlocked() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
 export default function EndingScreen({ laporan, lapangan, warga, history, onRestart }) {
-  let title, stamp, sceneKey, dialog;
+  let id, title, stamp, image, dialog;
   if (lapangan >= 75 && warga >= 75) {
+    id = 'real';
     title = 'Lambat, Tapi Nyata';
     stamp = 'DITERIMA WARGA';
-    sceneKey = 'coop_queue';
+    image = '/assets/endings/real.png';
     dialog = [
       { who: 'sari', name: 'Bu Sari', text: 'Koperasinya buka tiap hari, Mas.' },
       { who: 'kamu', name: 'Kiano', text: 'Pelan, tapi nyata.' }
     ];
   } else if (lapangan <= 30 && warga <= 30) {
+    id = 'viral';
     title = 'Viral, Lalu Dicopot';
     stamp = 'DIGANTI';
-    sceneKey = 'coop_graveyard';
+    image = '/assets/endings/viral.png';
     dialog = [
       { who: 'bos', name: 'Pak Ilham', text: 'Itu kerjaan oknum.' },
       { who: 'kamu', name: 'Kiano', text: 'Oknumnya... saya?' }
     ];
   } else if (lapangan <= 30) {
+    id = 'paper';
     title = 'Laporan Hijau, Lapangan Sunyi';
     stamp = 'TARGET TERCAPAI*';
-    sceneKey = 'banner_backwards';
+    image = '/assets/endings/paper.png';
     dialog = [
       { who: 'bos', name: 'Pak Ilham', text: 'Target tercapai! Ada bintang kecil di pojok.' },
       { who: 'kamu', name: 'Kiano', text: 'Bintang itu artinya: di atas kertas.' }
     ];
   } else {
+    id = 'middle';
     title = 'Jalan Tengah yang Goyah';
     stamp = 'PERLU EVALUASI';
-    sceneKey = 'sign_followup';
+    image = '/assets/endings/middle.png';
     dialog = [
       { who: 'bos', name: 'Pak Ilham', text: 'Sebagian jalan, sebagian... belum.' },
       { who: 'kamu', name: 'Kiano', text: 'Yang mana yang jalan, Pak?' }
     ];
   }
 
+  const [unlocked, setUnlocked] = useState(() => {
+    const prev = loadUnlocked();
+    return prev.includes(id) ? prev : [...prev, id];
+  });
+
+  useEffect(() => {
+    const prev = loadUnlocked();
+    const next = prev.includes(id) ? prev : [...prev, id];
+    setUnlocked(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [id]);
+
   const gap = laporan - lapangan;
+  const solvedList = ALL_ENDINGS.filter((e) => unlocked.includes(e.id));
+  const lockedList = ALL_ENDINGS.filter((e) => !unlocked.includes(e.id));
 
   return (
     <section>
       <div className="comic-panel">
-        <div className="scene-stage">
-          <SceneCanvas sceneKey={sceneKey} />
+        <div className="scene-stage" style={{ position: 'relative', overflow: 'hidden', background: '#11131a' }}>
+          <img
+            src={image}
+            alt={title}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+          />
           <div className="halftone-overlay" />
           <div className="caption-box">
             <span className="caption-act">AKHIR LAPORAN</span>
@@ -77,6 +144,70 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
             <div className="lbl">Jarak Laporan → Lapangan</div>
             <div className="num">{gap > 0 ? `+${gap}` : gap}</div>
           </div>
+        </div>
+
+        {/* Ending Collection Tracker: Sudah Terpecahkan & Belum Terpecahkan */}
+        <div style={{ margin: '18px 0', padding: '14px', border: '3px solid #11131a', borderRadius: '10px', background: '#f8fafc' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+            <h3 style={{ margin: 0, fontFamily: 'Bangers, sans-serif', fontSize: '1.35rem', letterSpacing: '0.04em' }}>
+              Daftar Ending ({solvedList.length} / {ALL_ENDINGS.length} Terpecahkan)
+            </h3>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, padding: '3px 8px', background: '#fef08a', border: '2px solid #11131a', borderRadius: '6px' }}>
+              KOLEKSI
+            </span>
+          </div>
+
+          <div style={{ marginBottom: '10px' }}>
+            <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#15803d', marginBottom: '6px' }}>
+              ✅ Sudah Terpecahkan ({solvedList.length})
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px' }}>
+              {solvedList.map((e) => (
+                <div
+                  key={e.id}
+                  style={{
+                    border: e.id === id ? '3px solid #16a34a' : '2px solid #11131a',
+                    borderRadius: '8px',
+                    overflow: 'hidden',
+                    background: '#ffffff'
+                  }}
+                >
+                  <img src={e.image} alt={e.title} style={{ width: '100%', height: '84px', objectFit: 'cover', display: 'block' }} />
+                  <div style={{ padding: '6px 8px' }}>
+                    <div style={{ fontWeight: 800, fontSize: '0.84rem', color: '#11131a' }}>{e.title}</div>
+                    <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#15803d' }}>
+                      {e.id === id ? '★ BARU DIDAPAT' : e.stamp}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {lockedList.length > 0 && (
+            <div>
+              <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#64748b', marginBottom: '6px' }}>
+                🔒 Belum Terpecahkan ({lockedList.length})
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px' }}>
+                {lockedList.map((e) => (
+                  <div
+                    key={e.id}
+                    style={{
+                      border: '2px dashed #64748b',
+                      borderRadius: '8px',
+                      padding: '10px',
+                      background: '#e2e8f0',
+                      color: '#334155'
+                    }}
+                  >
+                    <div style={{ fontWeight: 800, fontSize: '0.9rem' }}>??? Ending Rahasia</div>
+                    <div style={{ fontSize: '0.74rem', marginTop: '4px' }}>Petunjuk: {e.hint}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         <h3 style={{ margin: '0 0 8px 0', fontFamily: 'Bangers, sans-serif', fontSize: '1.35rem', letterSpacing: '0.04em' }}>
@@ -118,14 +249,14 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
               {FACTS.map((f, i) => <li key={i}>{f}</li>)}
             </ul>
             <p style={{ fontSize: '0.82rem', color: 'var(--ink-muted)', margin: '10px 0 0 0' }}>
-              Catatan: klaim yang belum terbukti tidak dijadikan fakta dalam game ini.
+              Catatan: nama kementerian, perusahaan, dan tokoh dalam cerita ini fiktif.
             </p>
           </details>
-
-          <button className="cta-btn" type="button" onClick={onRestart}>
-            Main lagi dengan keputusan lain
-          </button>
         </div>
+
+        <button className="restart-btn" onClick={onRestart}>
+          Main Lagi
+        </button>
       </div>
     </section>
   );
