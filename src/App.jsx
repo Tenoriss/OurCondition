@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { getConversation, DIALOGUE_CONVERSATIONS } from './dialogue/DialogueData.js';
 import { useDialogueManager } from './dialogue/DialogueManager.js';
 import CoverScreen from './components/CoverScreen.jsx';
