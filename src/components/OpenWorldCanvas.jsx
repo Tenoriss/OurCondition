@@ -502,6 +502,76 @@ function makePalmFlagsScene() {
   return g;
 }
 
+// Scene 8 (Adegan 8): "8. Koperasi Masuk Sawit" — Finale cooperative palm oil mill!
+function makeFactoryScene() {
+  const g = makePalmFieldScene();
+
+  // Industrial-comic cooperative palm oil mill (PABRIK KOPERASI)
+  const fBase = toonMesh(new THREE.BoxGeometry(10.4, 0.35, 5.4), '#94a3b8');
+  fBase.position.set(0, 0.175, -6.5);
+  g.add(fBase);
+  const fHall = toonMesh(new THREE.BoxGeometry(9.6, 3.6, 4.4), '#475569');
+  fHall.position.set(0, 2.15, -6.5);
+  g.add(fHall);
+  const fStripe = toonMesh(new THREE.BoxGeometry(9.7, 0.48, 4.5), '#dc2626', false);
+  fStripe.position.set(0, 3.45, -6.5);
+  g.add(fStripe);
+  const fRoof = toonMesh(new THREE.BoxGeometry(10.1, 0.35, 4.9), '#1e293b');
+  fRoof.position.set(0, 4.12, -6.5);
+  g.add(fRoof);
+
+  // Tall smokestack chimney + fluffy white comic smoke puffs
+  const stack = toonMesh(new THREE.CylinderGeometry(0.45, 0.62, 4.8, 10), '#334155');
+  stack.position.set(-3.4, 6.2, -7.2);
+  g.add(stack);
+  [[-3.4, 9.0, 0.65], [-2.9, 9.8, 0.8], [-2.2, 10.6, 0.9]].forEach(([sx, sy, rad]) => {
+    const puff = new THREE.Mesh(
+      new THREE.SphereGeometry(rad, 10, 8),
+      new THREE.MeshBasicMaterial({ color: '#f8fafc' })
+    );
+    puff.position.set(sx, sy, -7.2);
+    g.add(puff);
+  });
+
+  // Roll-up loading bay door
+  const bay = toonMesh(new THREE.BoxGeometry(2.8, 2.2, 0.1), '#cbd5e1', false);
+  bay.position.set(1.2, 1.45, -4.28);
+  g.add(bay);
+
+  // Bold signboard: PABRIK KOPERASI / HILIRISASI SAWIT
+  const fc = document.createElement('canvas');
+  fc.width = 768;
+  fc.height = 192;
+  const fctx = fc.getContext('2d');
+  fctx.fillStyle = '#ffffff';
+  fctx.fillRect(0, 0, 768, 192);
+  fctx.strokeStyle = '#dc2626';
+  fctx.lineWidth = 14;
+  fctx.strokeRect(7, 7, 754, 178);
+  fctx.fillStyle = '#dc2626';
+  fctx.font = 'bold 58px sans-serif';
+  fctx.textAlign = 'center';
+  fctx.fillText('PABRIK KOPERASI', 384, 80);
+  fctx.fillStyle = '#111827';
+  fctx.font = 'bold 34px sans-serif';
+  fctx.fillText('18 UNIT  •  HILIRISASI SAWIT*', 384, 142);
+  const fSign = new THREE.Mesh(
+    new THREE.BoxGeometry(5.8, 1.4, 0.18),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(fc) })
+  );
+  fSign.position.set(0, 3.3, -4.15);
+  g.add(fSign);
+
+  // Parked supply truck beside the factory loading bay
+  const truck = makeTruck();
+  truck.scale.setScalar(1.6);
+  truck.position.set(-5.8, 0, -1.8);
+  truck.rotation.y = 0.25;
+  g.add(truck);
+
+  return g;
+}
+
 function makeMinistryCourtyard() {
   const g = new THREE.Group();
 
@@ -1577,7 +1647,7 @@ export default function OpenWorldCanvas({
                       [-2.6, -1.8, 0.8, 1.6],   // Umbul-umbul rear left
                       [1.8, 2.6, 0.8, 1.6]      // Umbul-umbul rear right
                     ]
-                : idx === 4 || idx === 5 || idx === 6
+                : idx === 4 || idx === 5 || idx === 6 || idx === 7
                   ? [
                       [-8.2, -0.8, -6.4, -5.2], // Giant "LAHAN SITAAN 4,2 JUTA HA" signboard
                       [-8.9, -4.1, 1.3, 2.3],   // Left red-white barrier
@@ -1593,6 +1663,12 @@ export default function OpenWorldCanvas({
                             [-5.5, -1.7, -2.5, -1.1], // "MILIK BUMN" signboard
                             [-1.5, 2.3, -3.2, -1.8],  // "SITAAN SATGAS" signboard
                             [2.5, 6.3, -2.3, -0.9]    // "KEBUN KAKEK" signboard
+                          ]
+                        : []),
+                      ...(idx === 7
+                        ? [
+                            [-5.4, 5.4, -9.4, -3.9], // PABRIK KOPERASI building
+                            [-8.4, -3.2, -3.8, 0.2]  // Parked supply truck
                           ]
                         : [])
                     ]
@@ -1719,7 +1795,7 @@ export default function OpenWorldCanvas({
     // Hide default green grass & village houses on Scene 1 (replaced by full 3D ministry courtyard)
     w.sceneIdx = sceneIdx;
     const isCity = sceneIdx === 0 || sceneIdx === 2;
-    w.villageGroup.visible = !isCity && sceneIdx !== 1 && sceneIdx !== 3 && sceneIdx !== 4 && sceneIdx !== 5 && sceneIdx !== 6;
+    w.villageGroup.visible = !isCity && sceneIdx !== 1 && sceneIdx !== 3 && sceneIdx !== 4 && sceneIdx !== 5 && sceneIdx !== 6 && sceneIdx !== 7;
     w.defaultGroundGroup.visible = !isCity;
 
     w.resetNear();
@@ -1767,6 +1843,12 @@ export default function OpenWorldCanvas({
       w.npcGroup.visible = true;
       w.targetPos.set(-6.5, 0, 6.5);
       w.ring.position.set(-6.5, 0.06, 6.5);
+    } else if (sceneIdx === 7) {
+      const factory = makeFactoryScene();
+      w.backdropGroup.add(factory);
+      w.npcGroup.visible = true;
+      w.targetPos.set(6.5, 0, 1.2);
+      w.ring.position.set(6.5, 0.06, 1.2);
     } else {
       w.npcGroup.visible = true;
       w.targetPos.set(0, 0, -1.5);
