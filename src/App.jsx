@@ -223,7 +223,15 @@ export default function App() {
       )}
 
       <main className="wrap">
-        {screen === 'start' && <CoverScreen onStart={startGame} />}
+        {screen === 'start' && (
+          <CoverScreen
+            onStart={startGame}
+            onOpenEndings={() => {
+              setScreen('end');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
 
         {screen === 'game' && (
           <section className="world-shell">
