@@ -1463,7 +1463,7 @@ export default function OpenWorldCanvas({
     const spots = [
       [0, -1.5],
       [-5.5, -2.5],
-      [6.2, -2.2],
+      [3.1, -0.6],
       [-4.2, 2.8],
       [5.5, 4.5],
       [0, 6.2],
