@@ -1501,8 +1501,14 @@ export default function OpenWorldCanvas({
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     } catch {
-      setWebglFailed(true);
-      return;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'default' });
+        renderer.setPixelRatio(1);
+        renderer.shadowMap.enabled = false;
+      } catch {
+        setWebglFailed(true);
+        return;
+      }
     }
 
     const scene = new THREE.Scene();
