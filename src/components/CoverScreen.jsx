@@ -73,6 +73,13 @@ export default function CoverScreen({
             untuk melihat bagaimana angka di <em>Laporan</em> beradu dengan kenyataan di <em>Lapangan</em>{' '}
             dan kepercayaan <em>Warga</em>.
           </p>
+          <p style={{ marginTop: '8px', fontSize: '0.9rem', lineHeight: 1.55, opacity: 0.92 }}>
+            <strong>Sinopsis:</strong> Sebagai <em>Kiano</em>, staf baru di Kementerian Percepatan Segala
+            Sesuatu, kamu diberi satu tugas mustahil: memastikan angka <strong>80.000</strong> terlihat
+            rampung tepat waktu — dari peresmian <em>KOPDESAJA</em> hingga kebun sawit milik{' '}
+            <em>BUMAG</em>. Setiap tanda tangan punya harga: apakah kamu mengejar laporan hijau, atau
+            kenyataan di lapangan?
+          </p>
           <span className="cover-note">
             Tokoh dan lembaga fiktif. Situasinya terinspirasi pemberitaan nyata. ·{' '}
             <button
