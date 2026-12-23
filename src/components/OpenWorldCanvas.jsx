@@ -725,50 +725,83 @@ function makeBalaiDesa() {
   field.scale.set(2.15, 1, 2.0);
   g.add(field);
 
-  // Bangunan Koperasi Desa (KOPDES) on the right lawn shown in screenshot
+  // Bangunan KOPERASI DESA MERAH PUTIH (modeled after user reference)
   const kopdes = new THREE.Group();
-  const kBase = toonMesh(new THREE.BoxGeometry(5.6, 0.25, 4.0), '#94a3b8');
-  kBase.position.y = 0.125;
+  const kBase = toonMesh(new THREE.BoxGeometry(8.6, 0.32, 4.6), '#cbd5e1');
+  kBase.position.y = 0.16;
   kopdes.add(kBase);
-  const kBody = toonMesh(new THREE.BoxGeometry(5.2, 2.5, 3.6), '#f8fafc');
-  kBody.position.y = 1.5;
+  // Lower red dado wall + upper cream wall
+  const kBodyRed = toonMesh(new THREE.BoxGeometry(8.0, 0.9, 3.6), '#dc2626');
+  kBodyRed.position.y = 0.77;
+  kopdes.add(kBodyRed);
+  const kBody = toonMesh(new THREE.BoxGeometry(8.0, 1.8, 3.6), '#f8fafc');
+  kBody.position.y = 2.12;
   kopdes.add(kBody);
-  const kStripe = toonMesh(new THREE.BoxGeometry(5.26, 0.35, 3.66), '#dc2626', false);
-  kStripe.position.y = 2.45;
-  kopdes.add(kStripe);
-  const kRoof = toonMesh(new THREE.ConeGeometry(4.1, 1.5, 4), '#334155');
+  // Terracotta hip roof + center gable
+  const kRoof = toonMesh(new THREE.ConeGeometry(5.6, 1.9, 4), '#c0663d');
   kRoof.rotation.y = Math.PI / 4;
-  kRoof.scale.set(1.22, 1, 0.92);
-  kRoof.position.y = 3.5;
+  kRoof.scale.set(1.26, 1, 0.78);
+  kRoof.position.y = 3.95;
   kopdes.add(kRoof);
-  const kDoor = toonMesh(new THREE.BoxGeometry(1.1, 1.65, 0.08), '#6b4733', false);
-  kDoor.position.set(0, 1.07, 1.82);
-  kopdes.add(kDoor);
-  [-1.6, 1.6].forEach((wx) => {
-    const kWin = toonMesh(new THREE.BoxGeometry(0.95, 0.85, 0.08), '#38bdf8', false);
-    kWin.position.set(wx, 1.45, 1.82);
-    kopdes.add(kWin);
+  const kVeranda = toonMesh(new THREE.BoxGeometry(8.6, 0.2, 1.5), '#c0663d');
+  kVeranda.position.set(0, 2.75, 2.1);
+  kopdes.add(kVeranda);
+  // 4 veranda pillars with red bases
+  [-3.8, -1.35, 1.35, 3.8].forEach((px) => {
+    const pBase = toonMesh(new THREE.BoxGeometry(0.28, 0.8, 0.28), '#dc2626', false);
+    pBase.position.set(px, 0.72, 2.65);
+    kopdes.add(pBase);
+    const pTop = toonMesh(new THREE.BoxGeometry(0.22, 1.6, 0.22), '#f8fafc', false);
+    pTop.position.set(px, 1.92, 2.65);
+    kopdes.add(pTop);
   });
+  // Left window (Simpan Pinjam), center opening (Gerai Sembako), right door (Gudang Pupuk & Gas)
+  const kWinL = toonMesh(new THREE.BoxGeometry(1.5, 1.0, 0.08), '#93c5fd', false);
+  kWinL.position.set(-2.6, 1.55, 1.82);
+  kopdes.add(kWinL);
+  const kShop = toonMesh(new THREE.BoxGeometry(2.1, 1.7, 0.08), '#475569', false);
+  kShop.position.set(0, 1.2, 1.82);
+  kopdes.add(kShop);
+  const kGudang = toonMesh(new THREE.BoxGeometry(1.8, 1.6, 0.08), '#64748b', false);
+  kGudang.position.set(2.6, 1.15, 1.82);
+  kopdes.add(kGudang);
+  // Wide crisp signboard: KOPERASI DESA MERAH PUTIH
   const kCanvas = document.createElement('canvas');
-  kCanvas.width = 512;
-  kCanvas.height = 128;
+  kCanvas.width = 768;
+  kCanvas.height = 192;
   const kCtx = kCanvas.getContext('2d');
-  kCtx.fillStyle = '#dc2626';
-  kCtx.fillRect(0, 0, 512, 128);
-  kCtx.strokeStyle = '#11131a';
-  kCtx.lineWidth = 10;
-  kCtx.strokeRect(5, 5, 502, 118);
   kCtx.fillStyle = '#ffffff';
-  kCtx.font = 'bold 56px sans-serif';
+  kCtx.fillRect(0, 0, 768, 192);
+  kCtx.strokeStyle = '#dc2626';
+  kCtx.lineWidth = 14;
+  kCtx.strokeRect(7, 7, 754, 178);
+  kCtx.fillStyle = '#111827';
+  kCtx.font = 'bold 54px sans-serif';
   kCtx.textAlign = 'center';
-  kCtx.textBaseline = 'middle';
-  kCtx.fillText('KOPDES', 256, 64);
+  kCtx.fillText('KOPERASI DESA', 384, 72);
+  kCtx.fillStyle = '#dc2626';
+  kCtx.font = 'bold 58px sans-serif';
+  kCtx.fillText('MERAH PUTIH', 384, 134);
+  kCtx.fillStyle = '#1f2937';
+  kCtx.font = 'bold 20px sans-serif';
+  kCtx.fillText('SIMPAN PINJAM  •  GERAI SEMBAKO  •  PUPUK & GAS', 384, 168);
   const kSign = new THREE.Mesh(
-    new THREE.BoxGeometry(3.2, 0.72, 0.14),
+    new THREE.BoxGeometry(4.6, 1.15, 0.16),
     new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(kCanvas) })
   );
-  kSign.position.set(0, 2.95, 1.9);
+  kSign.position.set(0, 3.25, 2.25);
   kopdes.add(kSign);
+  // Flagpole with Merah Putih (Indonesian flag) on the left
+  const pole = toonMesh(new THREE.CylinderGeometry(0.05, 0.07, 4.4, 8), '#e2e8f0', false);
+  pole.position.set(-4.65, 2.2, 2.2);
+  kopdes.add(pole);
+  const flagRed = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.36, 0.04), new THREE.MeshBasicMaterial({ color: '#dc2626' }));
+  flagRed.position.set(-4.1, 4.18, 2.2);
+  kopdes.add(flagRed);
+  const flagWhite = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.36, 0.04), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
+  flagWhite.position.set(-4.1, 3.82, 2.2);
+  kopdes.add(flagWhite);
+
   kopdes.position.set(21.2, 0, -2.5);
   kopdes.rotation.y = -0.35;
   g.add(kopdes);
