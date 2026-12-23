@@ -1841,6 +1841,17 @@ export default function OpenWorldCanvas({
     w.npcGroup.add(labelSign);
 
     // Hide default green grass & village houses on Scene 1 (replaced by full 3D ministry courtyard)
+    // Smooth fade-in transition on every scene switch
+    if (canvasRef.current) {
+      const el = canvasRef.current;
+      el.style.transition = 'none';
+      el.style.opacity = '0';
+      requestAnimationFrame(() => {
+        el.style.transition = 'opacity 0.55s ease';
+        el.style.opacity = '1';
+      });
+    }
+
     w.sceneIdx = sceneIdx;
     const isCity = sceneIdx === 0 || sceneIdx === 2;
     w.villageGroup.visible = !isCity && sceneIdx !== 1 && sceneIdx !== 3 && sceneIdx !== 4 && sceneIdx !== 5 && sceneIdx !== 6 && sceneIdx !== 7;
