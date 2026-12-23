@@ -564,7 +564,7 @@ function makeFactoryScene() {
 
   // Parked supply truck beside the factory loading bay
   const truck = makeTruck();
-  truck.scale.setScalar(1.6);
+  truck.scale.setScalar(1.85);
   truck.position.set(-5.8, 0, -1.8);
   truck.rotation.y = 0.25;
   g.add(truck);
@@ -1487,7 +1487,29 @@ export default function OpenWorldCanvas({
     const defaultGroundGroup = new THREE.Group();
     scene.add(defaultGroundGroup);
 
-    const ground = toonMesh(new THREE.BoxGeometry(56, 0.5, 56), '#6f9e5a', false);
+    const gTex = (() => {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#6f9e5a';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 420; i++) {
+        ctx.fillStyle = i % 3 === 0 ? '#5c8a47' : i % 3 === 1 ? '#7fae68' : '#659450';
+        const gx = (i * 73) % 256;
+        const gy = (i * 137) % 256;
+        ctx.fillRect(gx, gy, 3, 6);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(14, 14);
+      return tex;
+    })();
+    const ground = new THREE.Mesh(
+      new THREE.BoxGeometry(56, 0.5, 56),
+      new THREE.MeshToonMaterial({ map: gTex })
+    );
     ground.position.y = -0.25;
     defaultGroundGroup.add(ground);
 
