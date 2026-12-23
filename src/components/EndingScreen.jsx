@@ -87,6 +87,8 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
     const prev = loadUnlocked();
     return prev.includes(id) ? prev : [...prev, id];
   });
+  const [countdown, setCountdown] = useState(5);
+  const [showCredits, setShowCredits] = useState(false);
 
   useEffect(() => {
     const prev = loadUnlocked();
@@ -98,6 +100,16 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
       // ignore storage quota errors
     }
   }, [id]);
+
+  useEffect(() => {
+    if (showCredits) return;
+    if (countdown <= 0) {
+      setShowCredits(true);
+      return;
+    }
+    const timer = setTimeout(() => setCountdown((c) => c - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [countdown, showCredits]);
 
   const gap = laporan - lapangan;
   const solvedList = ALL_ENDINGS.filter((e) => unlocked.includes(e.id));
