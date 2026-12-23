@@ -1871,8 +1871,10 @@ export default function OpenWorldCanvas({
       el.style.transition = 'none';
       el.style.opacity = '0';
       requestAnimationFrame(() => {
-        el.style.transition = 'opacity 0.55s ease';
-        el.style.opacity = '1';
+        requestAnimationFrame(() => {
+          el.style.transition = 'opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1)';
+          el.style.opacity = '1';
+        });
       });
     }
 

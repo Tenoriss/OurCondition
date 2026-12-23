@@ -38,21 +38,38 @@ export default function App() {
     if (!bgmRef.current) {
       const a = new Audio();
       a.loop = true;
-      a.volume = 0.38;
+      a.volume = 0;
       bgmRef.current = a;
     }
 
     if (bgmSrcRef.current !== src) {
       bgmSrcRef.current = src;
       bgmRef.current.src = src;
+      bgmRef.current.volume = 0;
     }
+
+    let fadeTimer;
+    const fadeIn = () => {
+      if (!bgmRef.current) return;
+      const target = 0.18;
+      bgmRef.current.volume = 0;
+      fadeTimer = setInterval(() => {
+        if (!bgmRef.current) {
+          clearInterval(fadeTimer);
+          return;
+        }
+        const next = Math.min(target, bgmRef.current.volume + 0.015);
+        bgmRef.current.volume = next;
+        if (next >= target) clearInterval(fadeTimer);
+      }, 90);
+    };
 
     if (muted) {
       bgmRef.current.pause();
     } else {
-      bgmRef.current.play().catch(() => {
+      bgmRef.current.play().then(fadeIn).catch(() => {
         const unlock = () => {
-          if (bgmRef.current && !muted) bgmRef.current.play().catch(() => {});
+          if (bgmRef.current && !muted) bgmRef.current.play().then(fadeIn).catch(() => {});
           window.removeEventListener('pointerdown', unlock);
           window.removeEventListener('keydown', unlock);
         };
@@ -60,6 +77,7 @@ export default function App() {
         window.addEventListener('keydown', unlock, { once: true });
       });
     }
+    return () => clearInterval(fadeTimer);
   }, [screen, idx, muted]);
   const [showHelp, setShowHelp] = useState(false);
   const [showPrologue, setShowPrologue] = useState(false);
