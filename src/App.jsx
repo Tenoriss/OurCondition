@@ -51,17 +51,17 @@ export default function App() {
     let fadeTimer;
     const fadeIn = () => {
       if (!bgmRef.current) return;
-      const target = 0.18;
+      const target = 0.12;
       bgmRef.current.volume = 0;
       fadeTimer = setInterval(() => {
         if (!bgmRef.current) {
           clearInterval(fadeTimer);
           return;
         }
-        const next = Math.min(target, bgmRef.current.volume + 0.015);
+        const next = Math.min(target, bgmRef.current.volume + 0.008);
         bgmRef.current.volume = next;
         if (next >= target) clearInterval(fadeTimer);
-      }, 90);
+      }, 120);
     };
 
     if (muted) {
