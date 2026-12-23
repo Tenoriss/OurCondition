@@ -245,9 +245,7 @@ function makeCharMesh(type) {
 
 function makeSign(text, bg = '#fffbe6', fg = '#11131a', w = 2.6, y = 1.4) {
   const group = new THREE.Group();
-  const post = toonMesh(new THREE.BoxGeometry(0.14, y, 0.14), '#5c4033');
-  post.position.y = y / 2;
-  group.add(post);
+  // Clean floating nameplate (no wooden stick poking out of character heads)
 
   const c = document.createElement('canvas');
   c.width = 512;
