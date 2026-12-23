@@ -1634,7 +1634,7 @@ export default function OpenWorldCanvas({
     // Hide default green grass & village houses on Scene 1 (replaced by full 3D ministry courtyard)
     w.sceneIdx = sceneIdx;
     const isCity = sceneIdx === 0 || sceneIdx === 2;
-    w.villageGroup.visible = !isCity && sceneIdx !== 1;
+    w.villageGroup.visible = !isCity && sceneIdx !== 1 && sceneIdx !== 3 && sceneIdx !== 4;
     w.defaultGroundGroup.visible = !isCity;
 
     w.resetNear();
