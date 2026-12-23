@@ -23,7 +23,7 @@ export default function App() {
   const [nearNpc, setNearNpc] = useState(false);
   const [consequenceKey, setConsequenceKey] = useState(null);
   const [sfxText, setSfxText] = useState(null);
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(false);
   const bgmRef = useRef(null);
   const bgmSrcRef = useRef('');
 
