@@ -3,7 +3,7 @@ import HiddenNotesModal from './HiddenNotesModal.jsx';
 
 const TOTAL_ENDINGS = 4;
 
-export default function CoverScreen({ onStart }) {
+export default function CoverScreen({ onStart, onOpenEndings }) {
   const [showNotes, setShowNotes] = useState(false);
   const unlockedCount = useMemo(() => {
     try {
@@ -79,24 +79,44 @@ export default function CoverScreen({ onStart }) {
             {unlockedCount > 0 && remaining > 0 ? 'Pecahkan sisa ending' : 'Mulai bertugas'}
           </button>
           {unlockedCount >= TOTAL_ENDINGS && (
-            <button
-              type="button"
-              onClick={() => setShowNotes(true)}
-              style={{
-                fontFamily: 'Bangers, sans-serif',
-                fontSize: '1.15rem',
-                letterSpacing: '0.05em',
-                padding: '12px 20px',
-                background: '#dc2626',
-                color: '#fef08a',
-                border: '3px solid #11131a',
-                borderRadius: '8px',
-                boxShadow: '4px 4px 0 #11131a',
-                cursor: 'pointer'
-              }}
-            >
-              🗂️ Catatan Tersembunyi
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={onOpenEndings}
+                style={{
+                  fontFamily: 'Bangers, sans-serif',
+                  fontSize: '1.15rem',
+                  letterSpacing: '0.05em',
+                  padding: '12px 20px',
+                  background: '#16a34a',
+                  color: '#fff',
+                  border: '3px solid #11131a',
+                  borderRadius: '8px',
+                  boxShadow: '4px 4px 0 #11131a',
+                  cursor: 'pointer'
+                }}
+              >
+                🏆 List Ending
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowNotes(true)}
+                style={{
+                  fontFamily: 'Bangers, sans-serif',
+                  fontSize: '1.15rem',
+                  letterSpacing: '0.05em',
+                  padding: '12px 20px',
+                  background: '#dc2626',
+                  color: '#fef08a',
+                  border: '3px solid #11131a',
+                  borderRadius: '8px',
+                  boxShadow: '4px 4px 0 #11131a',
+                  cursor: 'pointer'
+                }}
+              >
+                🗂️ Catatan Tersembunyi
+              </button>
+            </>
           )}
         </div>
       </div>
