@@ -1,5 +1,5 @@
 // Developer-editable archive data for CATATAN TERSEMBUNYI (Version 1 -> Version 2 bridge)
-// Ganti teks `body` dengan cerita final kamu kapan saja tanpa perlu mengubah komponen UI.
+// Terhubung langsung dengan keempat ending sebagai empat sudut pandang terhadap satu persoalan besar.
 
 export const HIDDEN_NOTES = [
   {
@@ -12,22 +12,22 @@ export const HIDDEN_NOTES = [
     restricted: false,
     body: [
       'Catatan ini seharusnya berada di halaman lampiran laporan akhir. Namun sebelum stempel dijatuhkan, halaman ini dilepas tanpa nomor pengganti.',
-      '[Tulis isi cerita final ARSIP-01 di sini — mis. evaluasi singkat mengenai angka yang sudah diumumkan sebelum kondisi lapangan selesai diperiksa.]',
-      'Catatan kaki kecil di pojok bawah berbunyi: "Jika seluruh sudut pandang sudah terbaca, periksa arsip berikutnya."'
+      'Pada ending "Laporan Hijau, Lapangan Sunyi", grafik di ruang rapat menampilkan garis naik sempurna dan satu bintang emas di pojok kanan atas. Tidak ada kolom yang mencatat bahwa pintu koperasi masih menghadap ke sawah kosong, dan belum ada satu pun warga yang datang sejak peresmian selesai difoto.',
+      'Catatan kaki kecil di pojok bawah berbunyi: "Target tercapai tepat waktu. Pertanyaan tentang manfaatnya dipindahkan ke triwulan berikutnya."'
     ]
   },
   {
     id: 'arsip-02',
     archiveNo: 'ARSIP-02 / KOP-DS',
     title: 'Selisih Angka Koperasi & Desa',
-    dateOrStatus: 'TANGGAL: [MENYUSUL]',
+    dateOrStatus: 'STATUS: CATATAN LAPANGAN',
     category: 'Koperasi & Warga',
     stamp: 'INTERNAL',
     restricted: false,
     body: [
       'Di atas kertas, koperasi tercatat aktif sejak hari pertama. Di lapangan, daftar nama yang muncul tidak pernah ditanyakan langsung kepada warga.',
-      '[Tulis isi cerita final ARSIP-02 di sini — mis. perbedaan pencatatan antara laporan pusat dan kondisi riil di balai desa.]',
-      'Ada coretan pensil tipis di tepi dokumen: "Siapa sebenarnya yang mengusulkan target pertama?"'
+      'Jika dibandingkan dengan ending "Lambat, Tapi Nyata", desa yang berjalan pelan justru memiliki buku catatan yang sederhana, pengurus yang dikenal warga, dan pintu yang terbuka setiap pagi. Sebaliknya, pada desa yang dikejar tenggat singkat, papan nama lebih dulu selesai daripada aturannya.',
+      'Ada coretan pensil tipis di tepi dokumen: "Jika angka dikejar sebelum warga diajak bicara, siapa sebenarnya yang sedang dilayani?"'
     ]
   },
   {
@@ -40,8 +40,8 @@ export const HIDDEN_NOTES = [
     restricted: false,
     body: [
       'Satu lembar peta dilipat dua dan diselipkan di balik map serah terima. Sebagian wilayah ditandai dengan garis putus-putus tanpa keterangan resmi.',
-      '[Tulis isi cerita final ARSIP-03 di sini — mis. petunjuk mengenai status lahan yang belum selesai atau perubahan mandat.]',
-      'Di sudut kanan peta tertulis: "Perubahan status akan diumumkan pada putaran berikutnya."'
+      'Pada jalur "Jalan Tengah yang Goyah", sebagian laporan menunjukkan kemajuan, sementara sebagian lain berhenti tanpa penjelasan. Di tengah kebun sawit yang diumumkan dengan angka raksasa, papan kepemilikan yang saling bertumpuk masih berdiri tanpa keputusan akhir.',
+      'Di sudut kanan peta tertulis: "Perubahan status lahan dan perluasan mandat akan dibahas setelah semua laporan dianggap selesai."'
     ]
   },
   {
@@ -54,8 +54,8 @@ export const HIDDEN_NOTES = [
     restricted: false,
     body: [
       'Seseorang meninggalkan daftar pertanyaan pendek di meja kerja sebelum ruangan dikunci. Tidak ada nama, tidak ada kop surat.',
-      '[Tulis isi cerita final ARSIP-04 di sini — mis. pihak-pihak yang mulai mempertanyakan hasil dari program Versi 1.]',
-      'Pertanyaan terakhirnya digarisbawahi dua kali: "Apakah laporan ini benar-benar selesai?"'
+      'Peristiwa dalam ending "Viral, Lalu Dicopot" membuktikan betapa cepatnya sebuah persoalan berganti nama: dari target bersama menjadi kesalahan "oknum". Namun berkas aslinya tetap tidak hilang — hanya dipindahkan ke laci lain.',
+      'Pertanyaan terakhirnya digarisbawahi dua kali: "Jika keempat akhir cerita ini dilihat bersamaan, apakah laporan ini benar-benar selesai?"'
     ]
   },
   {
@@ -67,8 +67,8 @@ export const HIDDEN_NOTES = [
     stamp: 'AKSES TERBATAS',
     restricted: true,
     body: [
-      'Dokumen ini tidak masuk ke dalam arsip Versi 1. Hanya dibuka jika keempat sudut pandang (Keempat Ending) telah ditemukan.',
-      '[Tulis petunjuk kuat menuju Versi 2 di sini — tanpa mengungkap seluruh konflik utamanya.]',
+      'Dokumen ini tidak masuk ke dalam arsip Versi 1. Hanya dibuka setelah keempat sudut pandang (keempat ending) berhasil ditemukan.',
+      'Satu meja yang tadinya hanya punya satu stempel kini mulai menerima map dari berbagai arah. Beberapa peran tidak lagi berada di balik bayangan — kali ini, bukan hanya Kiano yang harus memilih.',
       'Kalimat penutup yang tersisa hanya satu: "Tenggat 80.000 bukan akhir. Ini baru bab pertama."'
     ]
   }
