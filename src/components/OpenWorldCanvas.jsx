@@ -1463,6 +1463,21 @@ export default function OpenWorldCanvas({
   const canvasRef = useRef(null);
   const worldRef = useRef(null);
   const [webglFailed, setWebglFailed] = useState(false);
+  const [loadPct, setLoadPct] = useState(null);
+
+  useEffect(() => {
+    setLoadPct(0);
+    let pct = 0;
+    const iv = setInterval(() => {
+      pct = Math.min(100, pct + Math.floor(Math.random() * 14 + 10));
+      setLoadPct(pct);
+      if (pct >= 100) {
+        clearInterval(iv);
+        setTimeout(() => setLoadPct(null), 260);
+      }
+    }, 95);
+    return () => clearInterval(iv);
+  }, [sceneIdx]);
 
   const approachRef = useRef(onApproach);
   approachRef.current = onApproach;
@@ -2016,6 +2031,71 @@ export default function OpenWorldCanvas({
           <div>Mode teks aktif (WebGL tidak tersedia di perangkat ini).</div>
           <div style={{ fontSize: '0.85rem', fontWeight: 600 }}>
             Klik tombol &quot;Mulai Dialog&quot; di kanan atas untuk lanjut.
+          </div>
+        </div>
+      )}
+
+      {/* Smooth comic loading bar overlay (0% -> 100%) on every scene change */}
+      {loadPct !== null && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: 40,
+            backgroundColor: '#0f172a',
+            backgroundImage: 'radial-gradient(#1e293b 2px, transparent 2px)',
+            backgroundSize: '18px 18px',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '24px',
+            pointerEvents: loadPct >= 100 ? 'none' : 'auto',
+            opacity: loadPct >= 100 ? 0 : 1,
+            transition: 'opacity 0.28s ease'
+          }}
+        >
+          <div
+            style={{
+              fontFamily: 'Bangers, sans-serif',
+              fontSize: '1.9rem',
+              letterSpacing: '0.06em',
+              color: '#facc15',
+              marginBottom: '12px'
+            }}
+          >
+            MEMUAT ADEGAN {sceneIdx + 1}...
+          </div>
+          <div
+            style={{
+              width: 'min(360px, 85%)',
+              height: '22px',
+              background: '#1e293b',
+              border: '3px solid #facc15',
+              borderRadius: '999px',
+              overflow: 'hidden',
+              boxShadow: '4px 4px 0 #11131a'
+            }}
+          >
+            <div
+              style={{
+                width: `${loadPct}%`,
+                height: '100%',
+                background: 'linear-gradient(90deg, #facc15, #f59e0b)',
+                transition: 'width 0.1s linear'
+              }}
+            />
+          </div>
+          <div
+            style={{
+              marginTop: '10px',
+              fontWeight: 900,
+              fontSize: '1rem',
+              color: '#f8fafc',
+              letterSpacing: '0.06em'
+            }}
+          >
+            {loadPct}%
           </div>
         </div>
       )}
