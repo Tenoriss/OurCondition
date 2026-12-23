@@ -341,6 +341,10 @@ export default function App() {
             warga={warga}
             history={history}
             onRestart={startGame}
+            onHome={() => {
+              setScreen('start');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
           />
         )}
       </main>

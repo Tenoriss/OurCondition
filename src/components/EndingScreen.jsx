@@ -44,7 +44,7 @@ function loadUnlocked() {
   }
 }
 
-export default function EndingScreen({ laporan, lapangan, warga, history, onRestart }) {
+export default function EndingScreen({ laporan, lapangan, warga, history, onRestart, onHome }) {
   let id, title, stamp, image, dialog;
   if (lapangan >= 75 && warga >= 75) {
     id = 'real';
@@ -360,6 +360,24 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
           <p style={{ margin: '0 0 4px 0', fontWeight: 700 }}>Terima kasih sudah bermain.</p>
           <p style={{ margin: 0 }}>Sampai bertemu di tenggat berikutnya!</p>
           <div style={{ marginTop: '14px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            {onHome && (
+              <button
+                onClick={onHome}
+                style={{
+                  fontFamily: 'Bangers, sans-serif',
+                  fontSize: '1rem',
+                  letterSpacing: '0.05em',
+                  padding: '6px 16px',
+                  background: '#ffffff',
+                  color: '#11131a',
+                  border: '2px solid #11131a',
+                  borderRadius: '6px',
+                  cursor: 'pointer'
+                }}
+              >
+                🏠 KEMBALI KE HOME
+              </button>
+            )}
             <button
               onClick={() => setShowCredits(true)}
               style={{
