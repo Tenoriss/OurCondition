@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import HiddenNotesModal from './HiddenNotesModal.jsx';
+import SaveControlPanel from './SaveControlPanel.jsx';
 
 const TOTAL_ENDINGS = 4;
 
@@ -7,10 +8,7 @@ export default function CoverScreen({
   onStart,
   onContinue,
   savedProgress,
-  user,
-  authBusy,
-  onGoogleLogin,
-  onLogout,
+  onSaveImported,
   onOpenEndings
 }) {
   const [showNotes, setShowNotes] = useState(false);
@@ -80,67 +78,7 @@ export default function CoverScreen({
               Kebijakan Privasi
             </a>
           </span>
-          <div style={{ marginTop: '12px', display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
-            {!user ? (
-              <button
-                type="button"
-                disabled={authBusy}
-                onClick={onGoogleLogin}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '6px 12px',
-                  background: '#ffffff',
-                  color: '#11131a',
-                  border: '2px solid #11131a',
-                  borderRadius: '6px',
-                  boxShadow: '3px 3px 0 #11131a',
-                  fontWeight: 800,
-                  fontSize: '0.84rem',
-                  cursor: authBusy ? 'wait' : 'pointer'
-                }}
-              >
-                <span>G</span>
-                <span>{authBusy ? 'Menghubungkan...' : 'Login dengan Google (Simpan Progres)'}</span>
-              </button>
-            ) : (
-              <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '5px 10px',
-                  background: '#e0f2fe',
-                  color: '#0c4a6e',
-                  border: '2px solid #11131a',
-                  borderRadius: '6px',
-                  boxShadow: '3px 3px 0 #11131a',
-                  fontSize: '0.82rem',
-                  fontWeight: 800
-                }}
-              >
-                <span>✅ {user.user_metadata?.full_name || user.email}</span>
-                <button
-                  type="button"
-                  disabled={authBusy}
-                  onClick={onLogout}
-                  style={{
-                    padding: '2px 8px',
-                    background: '#fff',
-                    color: '#11131a',
-                    border: '1.5px solid #11131a',
-                    borderRadius: '4px',
-                    fontSize: '0.75rem',
-                    fontWeight: 800,
-                    cursor: 'pointer'
-                  }}
-                >
-                  Keluar
-                </button>
-              </div>
-            )}
-          </div>
+          <SaveControlPanel onImported={onSaveImported} />
           {unlockedCount > 0 && (
             <div
               style={{

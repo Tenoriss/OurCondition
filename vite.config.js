@@ -11,7 +11,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           three: ['three'],
-          supabase: ['@supabase/supabase-js'],
           react: ['react', 'react-dom']
         }
       }

@@ -1,13 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { getConversation, DIALOGUE_CONVERSATIONS } from './dialogue/DialogueData.js';
 import { useDialogueManager } from './dialogue/DialogueManager.js';
-import {
-  supabase,
-  signInWithGoogle,
-  signOutUser,
-  loadCloudProgress,
-  saveCloudProgress
-} from './lib/supabase.js';
+import { saveManager } from './systems/save/SaveManager.js';
 import CoverScreen from './components/CoverScreen.jsx';
 import OpenWorldCanvas from './components/OpenWorldCanvas.jsx';
 import EndingScreen from './components/EndingScreen.jsx';
@@ -17,21 +11,6 @@ import PrologueOverlay from './components/dialogue/PrologueOverlay.jsx';
 import SceneIntroOverlay from './components/dialogue/SceneIntroOverlay.jsx';
 
 const clamp = (v) => Math.max(0, Math.min(100, v));
-const PROGRESS_KEY = 'ls_saved_progress';
-
-function loadSavedProgress() {
-  try {
-    const raw = localStorage.getItem(PROGRESS_KEY);
-    if (!raw) return null;
-    const p = JSON.parse(raw);
-    if (p && typeof p.idx === 'number' && p.idx >= 0 && p.idx < DIALOGUE_CONVERSATIONS.length) {
-      return p;
-    }
-  } catch {
-    // ignore storage errors
-  }
-  return null;
-}
 
 export default function App() {
   const [screen, setScreen] = useState('start');
@@ -40,74 +19,7 @@ export default function App() {
   const [lapangan, setLapangan] = useState(60);
   const [warga, setWarga] = useState(60);
   const [history, setHistory] = useState([]);
-  const [savedProgress, setSavedProgress] = useState(() => loadSavedProgress());
-  const [user, setUser] = useState(null);
-  const [authBusy, setAuthBusy] = useState(false);
-
-  // Listen to Supabase Google Auth session & hydrate cloud progress
-  useEffect(() => {
-    let mounted = true;
-    const hydrate = async (sessionUser) => {
-      if (!mounted) return;
-      setUser(sessionUser || null);
-      if (!sessionUser) return;
-      const cloud = await loadCloudProgress(sessionUser.id);
-      if (!mounted || !cloud) return;
-      if (cloud.unlockedEndings && cloud.unlockedEndings.length > 0) {
-        try {
-          const raw = localStorage.getItem('ls_unlocked_endings');
-          const local = raw ? JSON.parse(raw) : [];
-          const merged = Array.from(new Set([...(Array.isArray(local) ? local : []), ...cloud.unlockedEndings]));
-          localStorage.setItem('ls_unlocked_endings', JSON.stringify(merged));
-        } catch {
-          // ignore
-        }
-      }
-      if (cloud.idx > 0 || cloud.history.length > 0) {
-        const p = {
-          idx: cloud.idx,
-          laporan: cloud.laporan,
-          lapangan: cloud.lapangan,
-          warga: cloud.warga,
-          history: cloud.history
-        };
-        try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); } catch {}
-        setSavedProgress(p);
-      }
-    };
-
-    if (!supabase) return () => { mounted = false; };
-    supabase.auth
-      .getSession()
-      .then(({ data }) => hydrate(data?.session?.user))
-      .catch(() => {});
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-      hydrate(session?.user);
-    });
-    return () => {
-      mounted = false;
-      sub?.subscription?.unsubscribe();
-    };
-  }, []);
-
-  const handleGoogleLogin = async () => {
-    setAuthBusy(true);
-    try {
-      await signInWithGoogle();
-    } finally {
-      setAuthBusy(false);
-    }
-  };
-
-  const handleLogout = async () => {
-    setAuthBusy(true);
-    try {
-      await signOutUser();
-      setUser(null);
-    } finally {
-      setAuthBusy(false);
-    }
-  };
+  const [savedProgress, setSavedProgress] = useState(() => saveManager.getActiveRun());
   const [nearNpc, setNearNpc] = useState(false);
   const [consequenceKey, setConsequenceKey] = useState(null);
   const [sfxText, setSfxText] = useState(null);
@@ -222,7 +134,7 @@ export default function App() {
         setIdx((i) => i + 1);
         setShowSceneIntro(true);
       } else {
-        try { localStorage.removeItem(PROGRESS_KEY); } catch {}
+        saveManager.clearActiveRun();
         setSavedProgress(null);
         setScreen('end');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -230,24 +142,17 @@ export default function App() {
     }
   });
 
-  // Auto-save progress whenever player is inside the game
+  // Auto-save progress locally through centralized SaveManager
   useEffect(() => {
     if (screen !== 'game') return;
     if (idx === 0 && history.length === 0) return;
     const data = { idx, laporan, lapangan, warga, history };
-    try {
-      localStorage.setItem(PROGRESS_KEY, JSON.stringify(data));
-      setSavedProgress(data);
-    } catch {
-      // ignore storage errors
-    }
-    if (user?.id) {
-      saveCloudProgress(user.id, data);
-    }
-  }, [screen, idx, laporan, lapangan, warga, history, user]);
+    saveManager.saveActiveRun(data);
+    setSavedProgress(data);
+  }, [screen, idx, laporan, lapangan, warga, history]);
 
   const continueGame = () => {
-    const p = savedProgress || loadSavedProgress();
+    const p = savedProgress || saveManager.getActiveRun();
     if (!p) return startGame();
     playTone(520, 0.12);
     setIdx(p.idx);
@@ -267,7 +172,7 @@ export default function App() {
 
   const startGame = () => {
     playTone(520, 0.12);
-    try { localStorage.removeItem(PROGRESS_KEY); } catch {}
+    saveManager.clearActiveRun();
     setSavedProgress(null);
     setIdx(0);
     setLaporan(0);
@@ -357,10 +262,9 @@ export default function App() {
             onStart={startGame}
             savedProgress={savedProgress}
             onContinue={continueGame}
-            user={user}
-            authBusy={authBusy}
-            onGoogleLogin={handleGoogleLogin}
-            onLogout={handleLogout}
+            onSaveImported={(imported) => {
+              setSavedProgress(imported?.progress?.activeRun || null);
+            }}
             onOpenEndings={() => {
               setScreen('end');
               window.scrollTo({ top: 0, behavior: 'smooth' });
