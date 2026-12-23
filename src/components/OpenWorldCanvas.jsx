@@ -1801,6 +1801,29 @@ export default function OpenWorldCanvas({
     };
     animate();
 
+    // Falling leaves particle group (visible in village/plantation scenes)
+    const leavesGroup = new THREE.Group();
+    const leafColors = ['#4d9a3e', '#65a30d', '#f59e0b', '#84cc16'];
+    const leafGeo = new THREE.BoxGeometry(0.2, 0.03, 0.12);
+    const leaves = [];
+    for (let i = 0; i < 28; i++) {
+      const mat = new THREE.MeshBasicMaterial({ color: leafColors[i % leafColors.length] });
+      const leaf = new THREE.Mesh(leafGeo, mat);
+      leaf.position.set(
+        (Math.random() - 0.5) * 28,
+        1.5 + Math.random() * 10,
+        (Math.random() - 0.5) * 18
+      );
+      leaf.userData = {
+        speed: 0.5 + Math.random() * 0.65,
+        phase: Math.random() * Math.PI * 2,
+        drift: 0.4 + Math.random() * 0.6
+      };
+      leavesGroup.add(leaf);
+      leaves.push(leaf);
+    }
+    scene.add(leavesGroup);
+
     worldRef.current = {
       player,
       npcGroup,
@@ -1808,6 +1831,7 @@ export default function OpenWorldCanvas({
       villageGroup,
       defaultGroundGroup,
       propGroup,
+      leavesGroup,
       ring,
       targetPos,
       trucksRef: trucks,
