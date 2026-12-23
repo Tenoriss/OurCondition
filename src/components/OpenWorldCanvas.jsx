@@ -1464,6 +1464,7 @@ export default function OpenWorldCanvas({
   const worldRef = useRef(null);
   const [webglFailed, setWebglFailed] = useState(false);
   const [webglErr, setWebglErr] = useState('');
+  const [retryKey, setRetryKey] = useState(0);
   const [loadPct, setLoadPct] = useState(null);
 
   useEffect(() => {
@@ -2033,7 +2034,7 @@ export default function OpenWorldCanvas({
   return (
     <div ref={containerRef} style={{ position: 'absolute', inset: 0 }}>
       {!webglFailed ? (
-        <canvas ref={canvasRef} className="gl-canvas" />
+        <canvas key={retryKey} ref={canvasRef} className="gl-canvas" />
       ) : (
         <div className="webgl-fallback">
           <div>Mode teks aktif (WebGL tidak tersedia di perangkat ini).</div>
@@ -2045,6 +2046,28 @@ export default function OpenWorldCanvas({
               Detail: {webglErr}
             </div>
           )}
+          <button
+            type="button"
+            onClick={() => {
+              setWebglErr('');
+              setWebglFailed(false);
+              setRetryKey((k) => k + 1);
+            }}
+            style={{
+              marginTop: '12px',
+              padding: '8px 16px',
+              fontFamily: 'Bangers, sans-serif',
+              fontSize: '1rem',
+              letterSpacing: '0.05em',
+              background: '#facc15',
+              color: '#11131a',
+              border: '2px solid #11131a',
+              borderRadius: '6px',
+              cursor: 'pointer'
+            }}
+          >
+            🔄 COBA MUAT ULANG 3D
+          </button>
         </div>
       )}
 
