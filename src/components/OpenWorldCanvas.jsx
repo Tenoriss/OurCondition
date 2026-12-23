@@ -460,7 +460,7 @@ function makePalmTruckScene() {
     new THREE.BoxGeometry(4.4, 1.6, 0.18),
     new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(wc) })
   );
-  wSign.position.set(4.8, 2.2, -5.2);
+  wSign.position.set(4.8, 3.25, -5.8);
   g.add(wSign);
 
   return g;

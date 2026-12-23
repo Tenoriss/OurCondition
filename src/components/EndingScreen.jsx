@@ -222,7 +222,13 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
           ))}
         </ul>
 
-        <div className="closing-box">
+        <div className="closing-box" style={{ display: 'flex', gap: '16px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
+          <img
+            src="/assets/portraits/kamu/prolog_end.png"
+            alt="Kiano"
+            style={{ width: '110px', height: '110px', objectFit: 'contain', borderRadius: '10px', border: '3px solid #11131a', background: '#fef08a', flexShrink: 0 }}
+          />
+          <div style={{ flex: 1, minWidth: '240px' }}>
           <h3>Angka di laporan bukan hasil.</h3>
           <p>
             Koperasi yang sehat lahir dari anggotanya, bukan dari tenggat. Hutan yang disita seharusnya
@@ -252,6 +258,7 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
               Catatan: nama kementerian, perusahaan, dan tokoh dalam cerita ini fiktif.
             </p>
           </details>
+          </div>
         </div>
 
         <div style={{ marginTop: '22px', display: 'flex', justifyContent: 'center' }}>
