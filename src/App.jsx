@@ -51,7 +51,13 @@ export default function App() {
       bgmRef.current.pause();
     } else {
       bgmRef.current.play().catch(() => {
-        // Ignore missing audio file or autoplay restriction until user interacts
+        const unlock = () => {
+          if (bgmRef.current && !muted) bgmRef.current.play().catch(() => {});
+          window.removeEventListener('pointerdown', unlock);
+          window.removeEventListener('keydown', unlock);
+        };
+        window.addEventListener('pointerdown', unlock, { once: true });
+        window.addEventListener('keydown', unlock, { once: true });
       });
     }
   }, [screen, idx, muted]);
