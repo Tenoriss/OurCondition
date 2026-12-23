@@ -25,14 +25,16 @@ export default function HiddenNotesModal({ onClose }) {
       >
         <div
           style={{
-            width: 'min(680px, 100%)',
-            padding: '36px 32px',
+            width: 'min(780px, 100%)',
+            padding: '28px 28px',
             border: '4px solid #facc15',
             borderRadius: '10px',
             background: '#0f172a',
             boxShadow: '10px 10px 0 #11131a',
             color: '#f8fafc',
-            textAlign: 'center'
+            textAlign: 'center',
+            maxHeight: '92vh',
+            overflowY: 'auto'
           }}
         >
           <div
@@ -61,6 +63,21 @@ export default function HiddenNotesModal({ onClose }) {
           >
             {SECRET_TEASER.title}
           </h2>
+          <video
+            src="/assets/tease_v2/teaser_v2.mp4"
+            controls
+            autoPlay
+            playsInline
+            style={{
+              width: '100%',
+              aspectRatio: '16 / 9',
+              background: '#000',
+              borderRadius: '8px',
+              border: '3px solid #facc15',
+              boxShadow: '6px 6px 0 #11131a',
+              marginBottom: '18px'
+            }}
+          />
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '1rem', lineHeight: 1.7, color: '#e2e8f0' }}>
             {SECRET_TEASER.lines.map((line, i) => (
               <p key={i} style={{ margin: 0 }}>{line}</p>
