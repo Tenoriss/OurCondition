@@ -173,9 +173,31 @@ function makeCharMesh(type) {
     peci.position.y = 2.22;
     rig.add(peci);
   } else {
-    const hair = toonMesh(new THREE.SphereGeometry(0.29, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.56), palette.hair);
-    hair.position.set(0, 2.01, -0.02);
-    rig.add(hair);
+    // Full sculpted stylized hair volume (crown + swept bangs + sideburns + back nape)
+    const hairCrown = toonMesh(new THREE.SphereGeometry(0.305, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), palette.hair);
+    hairCrown.position.set(0, 2.02, -0.02);
+    rig.add(hairCrown);
+    const hairBack = toonMesh(new THREE.BoxGeometry(0.5, 0.34, 0.24), palette.hair, false);
+    hairBack.position.set(0, 1.98, -0.18);
+    rig.add(hairBack);
+    [-0.24, 0.24].forEach((sx) => {
+      const side = toonMesh(new THREE.BoxGeometry(0.11, 0.26, 0.26), palette.hair, false);
+      side.position.set(sx, 2.02, -0.02);
+      rig.add(side);
+    });
+    // Swept front bangs matching Kiano's 2D portrait
+    const bangL = toonMesh(new THREE.BoxGeometry(0.24, 0.13, 0.12), palette.hair, false);
+    bangL.position.set(-0.08, 2.15, 0.22);
+    bangL.rotation.z = 0.22;
+    rig.add(bangL);
+    const bangR = toonMesh(new THREE.BoxGeometry(0.22, 0.11, 0.12), palette.hair, false);
+    bangR.position.set(0.1, 2.16, 0.21);
+    bangR.rotation.z = -0.18;
+    rig.add(bangR);
+    const tuft = toonMesh(new THREE.ConeGeometry(0.1, 0.2, 5), palette.hair, false);
+    tuft.position.set(-0.02, 2.31, 0.04);
+    tuft.rotation.z = -0.35;
+    rig.add(tuft);
   }
 
   // Articulated arms with hands
