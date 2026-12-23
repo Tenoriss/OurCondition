@@ -356,8 +356,158 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
           <p style={{ margin: '0 0 10px 0', fontStyle: 'italic' }}>Dan sepertinya... target berikutnya belum selesai dibuat.</p>
           <p style={{ margin: '0 0 4px 0', fontWeight: 700 }}>Terima kasih sudah bermain.</p>
           <p style={{ margin: 0 }}>Sampai bertemu di tenggat berikutnya!</p>
+          <div style={{ marginTop: '14px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            <span style={{ fontSize: '0.84rem', color: '#94a3b8' }}>
+              {showCredits ? 'Credits ditampilkan.' : `Credits muncul otomatis dalam ${countdown} detik...`}
+            </span>
+            <button
+              onClick={() => setShowCredits(true)}
+              style={{
+                fontFamily: 'Bangers, sans-serif',
+                fontSize: '1rem',
+                letterSpacing: '0.05em',
+                padding: '6px 16px',
+                background: '#facc15',
+                color: '#11131a',
+                border: '2px solid #11131a',
+                borderRadius: '6px',
+                cursor: 'pointer'
+              }}
+            >
+              LIHAT CREDITS
+            </button>
+          </div>
         </div>
       </div>
+
+      {/* Comic Halftone Full-Screen Credits Overlay (inspired by user reference) */}
+      {showCredits && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 9999,
+            backgroundColor: '#1f2125',
+            backgroundImage: 'radial-gradient(#374151 2px, transparent 2px)',
+            backgroundSize: '18px 18px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px'
+          }}
+        >
+          <div
+            style={{
+              width: 'min(920px, 100%)',
+              backgroundColor: '#ffffff',
+              backgroundImage: 'radial-gradient(#cbd5e1 2.2px, transparent 2.2px)',
+              backgroundSize: '16px 16px',
+              border: '6px solid #11131a',
+              boxShadow: '12px 12px 0 #94a3b8, 16px 16px 0 #11131a',
+              padding: '32px 28px',
+              clipPath: 'polygon(1% 3%, 18% 0%, 42% 2%, 70% 0%, 98% 2%, 100% 30%, 98% 68%, 99% 97%, 76% 100%, 48% 98%, 16% 100%, 0% 94%, 2% 52%)',
+              color: '#11131a'
+            }}
+          >
+            <h2
+              style={{
+                margin: '0 0 24px 0',
+                fontFamily: 'Bangers, sans-serif',
+                fontSize: 'clamp(2.4rem, 5vw, 4rem)',
+                letterSpacing: '0.06em',
+                color: '#11131a',
+                textShadow: '4px 4px 0 #facc15'
+              }}
+            >
+              LAPORAN SELESAI* <span style={{ fontSize: '0.45em', color: '#dc2626' }}>V1</span>
+            </h2>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px' }}>
+              <div>
+                <div style={{ fontFamily: 'Bangers, sans-serif', fontSize: '1.6rem', color: '#11131a', letterSpacing: '0.04em' }}>
+                  PRO<span style={{ color: '#b45309' }}>GRAMMERS</span>
+                </div>
+                <div style={{ fontWeight: 900, fontSize: '1.05rem', marginTop: '4px', lineHeight: 1.5 }}>
+                  ATENNN<br />FREDSA<br />STANLYE
+                </div>
+              </div>
+
+              <div>
+                <div style={{ fontFamily: 'Bangers, sans-serif', fontSize: '1.6rem', color: '#11131a', letterSpacing: '0.04em' }}>
+                  GAME <span style={{ color: '#b45309' }}>DESIGNERS</span>
+                </div>
+                <div style={{ fontWeight: 900, fontSize: '1.05rem', marginTop: '4px', lineHeight: 1.5 }}>
+                  TENN<br />FREDSA<br />STANLYE
+                </div>
+              </div>
+
+              <div>
+                <div style={{ fontFamily: 'Bangers, sans-serif', fontSize: '1.6rem', color: '#11131a', letterSpacing: '0.04em' }}>
+                  2D <span style={{ color: '#b45309' }}>ARTISTS</span>
+                </div>
+                <div style={{ fontWeight: 900, fontSize: '1.05rem', marginTop: '4px', lineHeight: 1.5 }}>
+                  ATENNN<br />FREDSA
+                </div>
+              </div>
+
+              <div>
+                <div style={{ fontFamily: 'Bangers, sans-serif', fontSize: '1.6rem', color: '#11131a', letterSpacing: '0.04em' }}>
+                  3D <span style={{ color: '#b45309' }}>ARTISTS</span>
+                </div>
+                <div style={{ fontWeight: 900, fontSize: '1.05rem', marginTop: '4px', lineHeight: 1.5 }}>
+                  ATENNN<br />STANLYE
+                </div>
+              </div>
+
+              <div>
+                <div style={{ fontFamily: 'Bangers, sans-serif', fontSize: '1.6rem', color: '#11131a', letterSpacing: '0.04em' }}>
+                  SOUND <span style={{ color: '#b45309' }}>&amp; MUSIC</span>
+                </div>
+                <div style={{ fontWeight: 900, fontSize: '1.05rem', marginTop: '4px', lineHeight: 1.5 }}>
+                  TENN<br />FREDSA<br />STANLYE
+                </div>
+              </div>
+            </div>
+
+            <div style={{ marginTop: '28px', display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
+              <button
+                onClick={() => setShowCredits(false)}
+                style={{
+                  fontFamily: 'Bangers, sans-serif',
+                  fontSize: '1.2rem',
+                  letterSpacing: '0.05em',
+                  padding: '10px 26px',
+                  background: '#e2e8f0',
+                  color: '#11131a',
+                  border: '3px solid #11131a',
+                  borderRadius: '8px',
+                  boxShadow: '4px 4px 0 #11131a',
+                  cursor: 'pointer'
+                }}
+              >
+                KEMBALI
+              </button>
+              <button
+                onClick={onRestart}
+                style={{
+                  fontFamily: 'Bangers, sans-serif',
+                  fontSize: '1.2rem',
+                  letterSpacing: '0.05em',
+                  padding: '10px 26px',
+                  background: '#facc15',
+                  color: '#11131a',
+                  border: '3px solid #11131a',
+                  borderRadius: '8px',
+                  boxShadow: '4px 4px 0 #11131a',
+                  cursor: 'pointer'
+                }}
+              >
+                MAIN LAGI
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
