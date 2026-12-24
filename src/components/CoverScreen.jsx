@@ -101,23 +101,41 @@ export default function CoverScreen({
           </span>
           <SaveControlPanel onImported={onSaveImported} />
           {unlockedCount > 0 && (
-            <div
-              style={{
-                marginTop: '10px',
-                display: 'inline-block',
-                padding: '6px 12px',
-                background: remaining > 0 ? '#fef08a' : '#dcfce7',
-                color: '#11131a',
-                border: '2px solid #11131a',
-                borderRadius: '6px',
-                boxShadow: '3px 3px 0 #11131a',
-                fontWeight: 800,
-                fontSize: '0.86rem'
-              }}
-            >
-              {remaining > 0
-                ? `🎯 Progres: ${unlockedCount} / ${TOTAL_ENDINGS} Ending Terpecahkan — Pecahkan ${remaining} sisa ending lagi!`
-                : `🏆 Semua ${TOTAL_ENDINGS} / ${TOTAL_ENDINGS} Ending Terpecahkan!`}
+            <div style={{ marginTop: '10px', display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+              <div
+                style={{
+                  display: 'inline-block',
+                  padding: '6px 12px',
+                  background: remaining > 0 ? '#fef08a' : '#dcfce7',
+                  color: '#11131a',
+                  border: '2px solid #11131a',
+                  borderRadius: '6px',
+                  boxShadow: '3px 3px 0 #11131a',
+                  fontWeight: 800,
+                  fontSize: '0.86rem'
+                }}
+              >
+                {remaining > 0
+                  ? `🎯 Progres: ${unlockedCount} / ${TOTAL_ENDINGS} Ending Terpecahkan — Pecahkan ${remaining} sisa ending lagi!`
+                  : `🏆 Semua ${TOTAL_ENDINGS} / ${TOTAL_ENDINGS} Ending Terpecahkan!`}
+              </div>
+              <button
+                type="button"
+                onClick={onOpenEndings}
+                style={{
+                  padding: '6px 12px',
+                  background: '#16a34a',
+                  color: '#fff',
+                  border: '2px solid #11131a',
+                  borderRadius: '6px',
+                  boxShadow: '3px 3px 0 #11131a',
+                  fontWeight: 800,
+                  fontSize: '0.84rem',
+                  cursor: 'pointer'
+                }}
+              >
+                🏆 Lihat List Ending
+              </button>
             </div>
           )}
         </div>
