@@ -68,17 +68,15 @@ export default function CoverScreen({
           <div
             style={{
               position: 'absolute',
-              top: '39%',
+              top: '45%',
               left: '50%',
-              transform: 'translateX(-50%) rotate(-2deg)',
-              fontSize: '0.78rem',
+              transform: 'translateX(-50%) rotate(-3deg)',
+              fontSize: 'clamp(0.62rem, 1.3vw, 0.78rem)',
               fontWeight: 800,
               letterSpacing: '0.06em',
               color: '#11131a',
-              background: 'rgba(255,255,255,0.88)',
-              padding: '2px 10px',
-              borderRadius: '999px',
-              border: '1.5px solid #11131a',
+              textShadow: '0 1px 2px rgba(255,255,255,0.9)',
+              whiteSpace: 'nowrap',
               pointerEvents: 'none',
               zIndex: 4
             }}
