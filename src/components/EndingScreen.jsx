@@ -107,20 +107,32 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
   const gap = laporan - lapangan;
   const solvedList = ALL_ENDINGS.filter((e) => unlocked.includes(e.id));
   const lockedList = ALL_ENDINGS.filter((e) => !unlocked.includes(e.id));
+  const activeId = selectedEndingId || id;
+  const activeEndingMeta = ALL_ENDINGS.find((e) => e.id === activeId) || { id, title, stamp, image };
+  const displayTitle = activeEndingMeta.title;
+  const displayStamp = activeEndingMeta.stamp;
+  const displayImage = activeEndingMeta.image;
+  const displayRecapMap = {
+    real: 'Kamu memilih jalur pelan tapi jujur: koperasi tumbuh dari warga, aturan diselesaikan lebih dulu, dan kebun diperiksa sesuai fakta.',
+    viral: 'Keputusan yang terlalu mengejar tampilan membuat persoalan meledak ke publik. Akhirnya proyek menjadi berita besar dan pejabat pun diganti.',
+    paper: 'Grafik di ruang rapat terlihat hijau dan sempurna, tetapi di lapangan pintu koperasi masih sunyi dan warga belum merasakan manfaatnya.',
+    middle: 'Sebagian langkah berhasil dijaga, sebagian lainnya masih tertunda di tengah tarik-menarik antara target cepat dan kenyataan lapangan.'
+  };
+  const displayRecap = displayRecapMap[activeId] || displayRecapMap.middle;
 
   return (
     <section>
       <div className="comic-panel">
         <div className="scene-stage" style={{ position: 'relative', overflow: 'hidden', background: '#11131a' }}>
           <img
-            src={image}
-            alt={title}
+            src={displayImage}
+            alt={displayTitle}
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
           <div className="halftone-overlay" />
           <div className="caption-box">
             <span className="caption-act">AKHIR LAPORAN</span>
-            <span className="caption-title">{title}</span>
+            <span className="caption-title">{displayTitle}</span>
           </div>
         </div>
         <div className="dialog-area">
@@ -137,8 +149,8 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
 
       <div className="ending-card">
         <div className="ending-head">
-          <h2 className="ending-title">{title}</h2>
-          <span className="ending-stamp">{stamp}</span>
+          <h2 className="ending-title">{displayTitle}</h2>
+          <span className="ending-stamp">{displayStamp}</span>
         </div>
 
         <div className="ending-scores">
