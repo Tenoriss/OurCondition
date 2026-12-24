@@ -137,8 +137,20 @@ export default function App() {
       } else {
         saveManager.clearActiveRun();
         setSavedProgress(null);
-        setScreen('end');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setEndingLoadPct(0);
+        let pct = 0;
+        const iv = setInterval(() => {
+          pct = Math.min(100, pct + 4);
+          setEndingLoadPct(pct);
+          if (pct >= 100) {
+            clearInterval(iv);
+            setTimeout(() => {
+              setEndingLoadPct(null);
+              setScreen('end');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 350);
+          }
+        }, 70);
       }
     }
   });
@@ -410,6 +422,52 @@ export default function App() {
             <button className="cta-btn secondary" type="button" onClick={() => setShowHelp(false)}>
               Tutup
             </button>
+          </div>
+        </div>
+      )}
+      {endingLoadPct !== null && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 10000,
+            background: '#090d16',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '24px',
+            textAlign: 'center',
+            color: '#f8fafc'
+          }}
+        >
+          <div style={{ fontFamily: 'Bangers, sans-serif', fontSize: '2rem', color: '#facc15', letterSpacing: '0.06em', marginBottom: '12px' }}>
+            MEMERIKSA LAPORAN AKHIR...
+          </div>
+          <p style={{ margin: '0 0 20px 0', maxWidth: '460px', fontSize: '0.98rem', lineHeight: 1.5, color: '#e2e8f0' }}>
+            Kami sedang mempersiapkan hasil akhirmu untuk melihat ending mana yang kamu pecahkan...
+          </p>
+          <div
+            style={{
+              width: 'min(360px, 90%)',
+              height: '20px',
+              border: '3px solid #facc15',
+              borderRadius: '999px',
+              overflow: 'hidden',
+              background: '#1e293b'
+            }}
+          >
+            <div
+              style={{
+                width: `${endingLoadPct}%`,
+                height: '100%',
+                background: 'linear-gradient(90deg, #facc15, #22c55e)',
+                transition: 'width 0.08s linear'
+              }}
+            />
+          </div>
+          <div style={{ marginTop: '10px', fontWeight: 800, color: '#facc15', fontSize: '0.95rem' }}>
+            {endingLoadPct}%
           </div>
         </div>
       )}
