@@ -64,6 +64,27 @@ export default function CoverScreen({
             <span className="spk">Pak Ilham</span>
             Cukup. Yang penting angkanya.
           </div>
+
+          <div
+            style={{
+              position: 'absolute',
+              top: '39%',
+              left: '50%',
+              transform: 'translateX(-50%) rotate(-2deg)',
+              fontSize: '0.78rem',
+              fontWeight: 800,
+              letterSpacing: '0.06em',
+              color: '#11131a',
+              background: 'rgba(255,255,255,0.88)',
+              padding: '2px 10px',
+              borderRadius: '999px',
+              border: '1.5px solid #11131a',
+              pointerEvents: 'none',
+              zIndex: 4
+            }}
+          >
+            By TheMaestro@Atenn
+          </div>
         </div>
       </div>
 
