@@ -24,6 +24,7 @@ export default function App() {
   const [consequenceKey, setConsequenceKey] = useState(null);
   const [sfxText, setSfxText] = useState(null);
   const [muted, setMuted] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(false);
   const bgmRef = useRef(null);
   const bgmSrcRef = useRef('');
 
