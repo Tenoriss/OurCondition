@@ -309,12 +309,12 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
             Kamu telah menyelesaikan perjalanan dalam dunia yang penuh target, tenggat, laporan, dan berbagai keputusan yang terkadang lebih rumit daripada kelihatannya.
           </p>
           <p style={{ margin: '0 0 16px 0' }}>
-            Kami mengucapkan terima kasih telah meluangkan waktu untuk menjelajahi game ini sampai akhir.
+            Saya mengucapkan terima kasih telah meluangkan waktu untuk menjelajahi game ini sampai akhir.
           </p>
 
           <h4 style={{ margin: '14px 0 8px 0', color: '#facc15', letterSpacing: '0.04em' }}>CATATAN PENGEMBANG</h4>
           <p style={{ margin: '0 0 8px 0' }}>
-            Game ini merupakan karya fiksi yang dibuat untuk tujuan hiburan, kreativitas, dan penyampaian satire sosial.
+            Game ini dibuat sendiri oleh <strong>solo developer</strong> sebagai karya fiksi untuk tujuan hiburan, kreativitas, dan penyampaian satire sosial.
           </p>
           <p style={{ margin: '0 0 8px 0' }}>
             Seluruh karakter, tokoh, nama, tempat, lembaga, dialog, kejadian, serta situasi yang ditampilkan merupakan bagian dari cerita fiktif dan tidak dimaksudkan untuk menggambarkan atau menuduh pihak tertentu secara langsung.
@@ -323,21 +323,21 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
             Apabila terdapat kemiripan dengan individu, lembaga, atau kejadian nyata, hal tersebut tidak dimaksudkan sebagai representasi faktual.
           </p>
           <p style={{ margin: '0 0 8px 0' }}>
-            Game ini masih merupakan <strong>Versi 1 (First Edition)</strong> dan masih memiliki banyak ruang untuk pengembangan.
+            Game ini masih merupakan <strong>Versi 1 (First Edition)</strong> yang dikembangkan secara mandiri dan masih memiliki banyak ruang untuk pengembangan.
           </p>
           <p style={{ margin: '0 0 8px 0' }}>
-            Kami menyadari mungkin masih terdapat kekurangan, kesalahan teknis, dialog yang kurang tepat, visual yang belum sempurna, atau pengalaman bermain yang belum sesuai harapan.
+            Saya menyadari mungkin masih terdapat kekurangan, kesalahan teknis, dialog yang kurang tepat, visual yang belum sempurna, atau pengalaman bermain yang belum sesuai harapan.
           </p>
           <p style={{ margin: '0 0 16px 0' }}>
-            Untuk itu, kami memohon maaf dan berterima kasih atas pengertianmu.
+            Untuk itu, saya memohon maaf dan berterima kasih atas pengertianmu.
           </p>
 
-          <h4 style={{ margin: '14px 0 8px 0', color: '#facc15', letterSpacing: '0.04em' }}>BANTU KAMI BERKEMBANG</h4>
+          <h4 style={{ margin: '14px 0 8px 0', color: '#facc15', letterSpacing: '0.04em' }}>BANTU SAYA BERKEMBANG</h4>
           <p style={{ margin: '0 0 8px 0' }}>
             Punya kritik, saran, ide cerita, atau menemukan bug selama bermain?
           </p>
           <p style={{ margin: '0 0 8px 0' }}>
-            Kami sangat terbuka terhadap masukanmu.
+            Saya sangat terbuka terhadap masukanmu.
           </p>
           <p style={{ margin: '0 0 14px 0' }}>
             Setiap feedback akan menjadi bahan evaluasi untuk menghadirkan pengalaman bermain yang lebih baik pada versi berikutnya.
@@ -358,7 +358,10 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
             </a>
           </p>
           <p style={{ margin: '0 0 4px 0', fontWeight: 700 }}>Terima kasih sudah bermain.</p>
-          <p style={{ margin: 0 }}>Sampai bertemu di tenggat berikutnya!</p>
+          <p style={{ margin: '0 0 10px 0' }}>Sampai bertemu di tenggat berikutnya!</p>
+          <p style={{ margin: 0, fontWeight: 800, color: '#facc15' }}>
+            <strong>Selesaikan semua ending untuk melihat kejutan di akhir hehehe</strong>
+          </p>
           <div style={{ marginTop: '14px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
             {onHome && (
               <button
