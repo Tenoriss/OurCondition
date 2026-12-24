@@ -287,6 +287,7 @@ export default function App() {
             onStart={startGame}
             savedProgress={savedProgress}
             onContinue={continueGame}
+            onVideoOpenChange={setVideoPlaying}
             onSaveImported={(imported) => {
               setSavedProgress(imported?.progress?.activeRun || null);
             }}
