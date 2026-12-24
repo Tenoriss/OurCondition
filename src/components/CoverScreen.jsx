@@ -23,6 +23,11 @@ export default function CoverScreen({
   });
   const [showTrailerVideo, setShowTrailerVideo] = useState(false);
 
+  useEffect(() => {
+    onVideoOpenChange?.(showTrailerPrompt || showTrailerVideo);
+    return () => onVideoOpenChange?.(false);
+  }, [showTrailerPrompt, showTrailerVideo, onVideoOpenChange]);
+
   const dismissPrompt = () => {
     try { sessionStorage.setItem('ls_seen_trailer_prompt', '1'); } catch {}
     setShowTrailerPrompt(false);
