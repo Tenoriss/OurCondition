@@ -259,10 +259,10 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
           )}
         </div>
 
-        <h3 style={{ margin: '0 0 8px 0', fontFamily: 'Bangers, sans-serif', fontSize: '1.35rem', letterSpacing: '0.04em' }}>
+        <h3 style={{ margin: '0 0 8px 0', fontFamily: 'Bangers, sans-serif', fontSize: '1.35rem', letterSpacing: '0.04em', color: '#facc15' }}>
           Rekap Keputusan — {displayTitle}
         </h3>
-        <p style={{ margin: '0 0 12px 0', fontSize: '0.92rem', lineHeight: 1.55, color: '#334155', fontWeight: 600 }}>
+        <p style={{ margin: '0 0 12px 0', fontSize: '0.94rem', lineHeight: 1.55, color: '#f8fafc', fontWeight: 600 }}>
           {displayRecap}
         </p>
         <ul className="recap-list">
