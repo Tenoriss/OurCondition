@@ -16,7 +16,7 @@ export default function CoverScreen({
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [showTrailerPrompt, setShowTrailerPrompt] = useState(() => {
     try {
-      return sessionStorage.getItem('ls_seen_trailer_prompt') !== '1';
+      return localStorage.getItem('ls_seen_trailer_prompt') !== '1';
     } catch {
       return true;
     }
@@ -29,7 +29,7 @@ export default function CoverScreen({
   }, [showTrailerPrompt, showTrailerVideo, onVideoOpenChange]);
 
   const dismissPrompt = () => {
-    try { sessionStorage.setItem('ls_seen_trailer_prompt', '1'); } catch {}
+    try { localStorage.setItem('ls_seen_trailer_prompt', '1'); } catch {}
     setShowTrailerPrompt(false);
   };
   const unlockedCount = useMemo(() => {
