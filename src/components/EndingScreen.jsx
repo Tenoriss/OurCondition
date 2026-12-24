@@ -90,6 +90,8 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
   });
   const [showCredits, setShowCredits] = useState(false);
   const [showNotes, setShowNotes] = useState(false);
+  const [selectedEndingId, setSelectedEndingId] = useState(null);
+  const [lockedMsg, setLockedMsg] = useState('');
 
   useEffect(() => {
     const prev = loadUnlocked();
@@ -165,25 +167,36 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
               ✅ Sudah Terpecahkan ({solvedList.length})
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px' }}>
-              {solvedList.map((e) => (
-                <div
-                  key={e.id}
-                  style={{
-                    border: e.id === id ? '3px solid #16a34a' : '2px solid #11131a',
-                    borderRadius: '8px',
-                    overflow: 'hidden',
-                    background: '#ffffff'
-                  }}
-                >
-                  <img src={e.image} alt={e.title} style={{ width: '100%', height: '84px', objectFit: 'cover', display: 'block' }} />
-                  <div style={{ padding: '6px 8px' }}>
-                    <div style={{ fontWeight: 800, fontSize: '0.84rem', color: '#11131a' }}>{e.title}</div>
-                    <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#15803d' }}>
-                      {e.id === id ? '★ BARU DIDAPAT' : e.stamp}
+              {solvedList.map((e) => {
+                const isSelected = (selectedEndingId || id) === e.id;
+                return (
+                  <button
+                    type="button"
+                    key={e.id}
+                    onClick={() => {
+                      setSelectedEndingId(e.id);
+                      setLockedMsg('');
+                    }}
+                    style={{
+                      textAlign: 'left',
+                      padding: 0,
+                      border: isSelected ? '3px solid #16a34a' : '2px solid #11131a',
+                      borderRadius: '8px',
+                      overflow: 'hidden',
+                      background: '#ffffff',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    <img src={e.image} alt={e.title} style={{ width: '100%', height: '84px', objectFit: 'cover', display: 'block' }} />
+                    <div style={{ padding: '6px 8px' }}>
+                      <div style={{ fontWeight: 800, fontSize: '0.84rem', color: '#11131a' }}>{e.title}</div>
+                      <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#15803d' }}>
+                        {isSelected ? '★ DIPILIH' : e.id === id ? '★ BARU DIDAPAT' : e.stamp}
+                      </div>
                     </div>
-                  </div>
-                </div>
-              ))}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -194,21 +207,42 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px' }}>
                 {lockedList.map((e) => (
-                  <div
+                  <button
+                    type="button"
                     key={e.id}
+                    onClick={() => setLockedMsg('Selesaikan dulu yok untuk melihat rekap keputusan!')}
                     style={{
+                      textAlign: 'left',
                       border: '2px dashed #64748b',
                       borderRadius: '8px',
                       padding: '10px',
                       background: '#e2e8f0',
-                      color: '#334155'
+                      color: '#334155',
+                      cursor: 'pointer'
                     }}
                   >
                     <div style={{ fontWeight: 800, fontSize: '0.9rem' }}>??? Ending Rahasia</div>
                     <div style={{ fontSize: '0.74rem', marginTop: '4px' }}>Petunjuk: {e.hint}</div>
-                  </div>
+                  </button>
                 ))}
               </div>
+              {lockedMsg && (
+                <div
+                  role="alert"
+                  style={{
+                    marginTop: '10px',
+                    padding: '8px 12px',
+                    background: '#fef08a',
+                    color: '#11131a',
+                    border: '2px solid #11131a',
+                    borderRadius: '6px',
+                    fontWeight: 800,
+                    fontSize: '0.84rem'
+                  }}
+                >
+                  🔒 {lockedMsg}
+                </div>
+              )}
             </div>
           )}
         </div>
