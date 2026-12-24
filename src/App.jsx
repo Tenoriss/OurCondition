@@ -28,6 +28,8 @@ export default function App() {
   const [endingLoadPct, setEndingLoadPct] = useState(null);
   const bgmRef = useRef(null);
   const bgmSrcRef = useRef('');
+  const videoPlayingRef = useRef(false);
+  videoPlayingRef.current = videoPlaying;
 
   useEffect(() => {
     const src =
@@ -68,12 +70,15 @@ export default function App() {
       }, 120);
     };
 
+    let unlock = null;
     if (muted || videoPlaying) {
       bgmRef.current.pause();
     } else {
       bgmRef.current.play().then(fadeIn).catch(() => {
-        const unlock = () => {
-          if (bgmRef.current && !muted && !videoPlaying) bgmRef.current.play().then(fadeIn).catch(() => {});
+        unlock = () => {
+          if (bgmRef.current && !muted && !videoPlayingRef.current) {
+            bgmRef.current.play().then(fadeIn).catch(() => {});
+          }
           window.removeEventListener('pointerdown', unlock);
           window.removeEventListener('keydown', unlock);
         };
@@ -81,7 +86,13 @@ export default function App() {
         window.addEventListener('keydown', unlock, { once: true });
       });
     }
-    return () => clearInterval(fadeTimer);
+    return () => {
+      clearInterval(fadeTimer);
+      if (unlock) {
+        window.removeEventListener('pointerdown', unlock);
+        window.removeEventListener('keydown', unlock);
+      }
+    };
   }, [screen, idx, muted, videoPlaying]);
   const [showHelp, setShowHelp] = useState(false);
   const [showPrologue, setShowPrologue] = useState(false);
