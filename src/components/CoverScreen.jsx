@@ -8,6 +8,7 @@ export default function CoverScreen({
   onStart,
   onContinue,
   savedProgress,
+  onVideoOpenChange,
   onSaveImported,
   onOpenEndings
 }) {

@@ -378,22 +378,24 @@ export default function EndingScreen({ laporan, lapangan, warga, history, onRest
                 🏠 KEMBALI KE HOME
               </button>
             )}
-            <button
-              onClick={() => setShowCredits(true)}
-              style={{
-                fontFamily: 'Bangers, sans-serif',
-                fontSize: '1rem',
-                letterSpacing: '0.05em',
-                padding: '6px 16px',
-                background: '#facc15',
-                color: '#11131a',
-                border: '2px solid #11131a',
-                borderRadius: '6px',
-                cursor: 'pointer'
-              }}
-            >
-              LIHAT CREDITS
-            </button>
+            {solvedList.length >= ALL_ENDINGS.length && (
+              <button
+                onClick={() => setShowCredits(true)}
+                style={{
+                  fontFamily: 'Bangers, sans-serif',
+                  fontSize: '1rem',
+                  letterSpacing: '0.05em',
+                  padding: '6px 16px',
+                  background: '#facc15',
+                  color: '#11131a',
+                  border: '2px solid #11131a',
+                  borderRadius: '6px',
+                  cursor: 'pointer'
+                }}
+              >
+                LIHAT CREDITS
+              </button>
+            )}
             {solvedList.length >= ALL_ENDINGS.length && (
               <button
                 onClick={() => setShowNotes(true)}

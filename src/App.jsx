@@ -66,12 +66,12 @@ export default function App() {
       }, 120);
     };
 
-    if (muted) {
+    if (muted || videoPlaying) {
       bgmRef.current.pause();
     } else {
       bgmRef.current.play().then(fadeIn).catch(() => {
         const unlock = () => {
-          if (bgmRef.current && !muted) bgmRef.current.play().then(fadeIn).catch(() => {});
+          if (bgmRef.current && !muted && !videoPlaying) bgmRef.current.play().then(fadeIn).catch(() => {});
           window.removeEventListener('pointerdown', unlock);
           window.removeEventListener('keydown', unlock);
         };
@@ -80,7 +80,7 @@ export default function App() {
       });
     }
     return () => clearInterval(fadeTimer);
-  }, [screen, idx, muted]);
+  }, [screen, idx, muted, videoPlaying]);
   const [showHelp, setShowHelp] = useState(false);
   const [showPrologue, setShowPrologue] = useState(false);
   const [showSceneIntro, setShowSceneIntro] = useState(false);
